@@ -66,7 +66,7 @@ const ALL_COMPLETIONS = [
   ...projects.map((p) => `open ${p.slug}`),
 ];
 
-export default function TerminalMode({ onExit, isOverrideActive, onOpenDrawer }) {
+export default function TerminalMode({ onExit, isOverrideActive, themeMode = 'dark', onOpenDrawer }) {
   const [booting, setBooting] = useState(true);
   const [bootStep, setBootStep] = useState(0);
   const [history, setHistory] = useState([]);
@@ -159,7 +159,7 @@ PROJECT SLUGS:
           text: `SESSION INFO:
   visitor@${window.location.hostname}
   Browser:  ${navigator.userAgent.split(' ').slice(-1)[0]}
-  Theme:    ${isOverrideActive ? 'Shadow Monarch [ACTIVE]' : 'Standard Glassmorphic'}
+  Theme:    ${isOverrideActive ? 'Shadow Monarch [ACTIVE]' : themeMode === 'light' ? 'Crisp White Light' : 'Obsidian Dark'}
   Access:   OBSERVER (read-only, kernel sandboxed)
   Time:     ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST`,
         });
@@ -180,12 +180,12 @@ Elevated privilege attempts logged to security telemetry.
           newEntries.push({
             type: 'output',
             text: `total 48
-\x1b[36mdrwxr-xr-x\x1b[0m  projects/
-\x1b[36mdrwxr-xr-x\x1b[0m  skills/
-\x1b[32m-rw-r--r--\x1b[0m  bio.txt
-\x1b[32m-rw-r--r--\x1b[0m  education.txt
-\x1b[32m-rw-r--r--\x1b[0m  rig.txt
-\x1b[31m-r--r--r--\x1b[0m  security_protocol.md`,
+drwxr-xr-x  projects/
+drwxr-xr-x  skills/
+-rw-r--r--  bio.txt
+-rw-r--r--  education.txt
+-rw-r--r--  rig.txt
+-r--r--r--  security_protocol.md`,
           });
         } else if (target === 'projects' || target === 'projects/') {
           newEntries.push({ type: 'output', text: buildProjectTable() });
@@ -203,7 +203,7 @@ Elevated privilege attempts logged to security telemetry.
         } else if (target === 'bio.txt') {
           newEntries.push({
             type: 'output',
-            text: `max-w-[82ch]\nIDENTIFIER: ${personalInfo.name} (${personalInfo.alias})
+            text: `IDENTIFIER: ${personalInfo.name} (${personalInfo.alias})
 ROLE:       ${personalInfo.title}
 LOCATION:   ${personalInfo.location}
 EMAIL:      ${personalInfo.email}
@@ -251,7 +251,7 @@ Use 'open ${found.slug}' to open the Architecture Drawer.`,
         }
         break;
 
-      case 'skills':
+      case 'skills': {
         let skillsOut = 'CORE ARSENAL & TOOLCHAINS:\n';
         skillCategories.forEach((cat) => {
           skillsOut += `\n[${cat.title.toUpperCase()}]\n`;
@@ -259,6 +259,7 @@ Use 'open ${found.slug}' to open the Architecture Drawer.`,
         });
         newEntries.push({ type: 'output', text: skillsOut });
         break;
+      }
 
       case 'contact':
         navigator.clipboard?.writeText(personalInfo.email).catch(() => {});
@@ -284,7 +285,6 @@ Email address has been copied to your clipboard.`,
 
 Attempting PDF download...`,
         });
-        // Trigger download
         setTimeout(() => {
           const a = document.createElement('a');
           a.href = '/resume.pdf';
@@ -333,7 +333,7 @@ Attempting PDF download...`,
     }
 
     setHistory((prev) => [...prev, ...newEntries]);
-  }, [isOverrideActive, onExit, onOpenDrawer]);
+  }, [isOverrideActive, themeMode, onExit, onOpenDrawer]);
 
   const handleKeyDown = (e) => {
     sound.playKeypress();
@@ -363,64 +363,91 @@ Attempting PDF download...`,
     }
   };
 
-  // Shadow Monarch theme colors
+  // Theme configurations: Shadow Monarch, Crisp Light Console, and Dark Obsidian Green
   const theme = isOverrideActive
     ? {
         bg: 'bg-[#060004]',
         textPrimary: 'text-rose-200',
         textSys: 'text-rose-300/90',
         textOut: 'text-rose-200',
-        textErr: 'text-red-300',
+        textErr: 'text-red-300 drop-shadow-[0_0_6px_rgba(239,68,68,0.6)]',
         textCmd: 'text-white',
+        inputText: 'text-white',
+        caret: 'caret-rose-400',
+        cursorBlock: 'bg-rose-400',
         promptColor: '#fda4af',
-        border: 'border-rose-500/30',
         headerBorder: 'border-rose-500/30',
+        vignette: 'bg-[radial-gradient(ellipse_at_center,_transparent_60%,_rgba(0,0,0,0.85)_100%)]',
         scanlines: 'bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(220,38,38,0.08)_50%)]',
         exitBtn: 'border-rose-400/60 text-rose-100 hover:bg-rose-500/20 hover:border-rose-300',
         topLabel: 'text-rose-200',
         statusBg: 'border-rose-500/20',
         statusText: 'text-rose-300/70',
+        mobileHint: 'text-rose-300/70',
       }
-    : {
-        bg: 'bg-[#020502]',
-        textPrimary: 'text-green-400',
-        textSys: 'text-green-500/80',
-        textOut: 'text-green-400',
-        textErr: 'text-red-500',
-        textCmd: 'text-white',
-        promptColor: '#4ade80',
-        border: 'border-green-500/30',
-        headerBorder: 'border-green-500/30',
-        scanlines: 'bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.3)_50%)]',
-        exitBtn: 'border-emerald-400/60 text-emerald-200 hover:bg-emerald-500/20 hover:border-emerald-300',
-        topLabel: 'text-emerald-200',
-        statusBg: 'border-green-500/20',
-        statusText: 'text-green-500/60',
-      };
+    : themeMode === 'light'
+      ? {
+          bg: 'bg-[#f8fafc]',
+          textPrimary: 'text-emerald-700',
+          textSys: 'text-slate-700',
+          textOut: 'text-slate-800',
+          textErr: 'text-red-700',
+          textCmd: 'text-slate-950',
+          inputText: 'text-slate-950',
+          caret: 'caret-emerald-700',
+          cursorBlock: 'bg-emerald-700',
+          promptColor: '#047857',
+          headerBorder: 'border-slate-300',
+          vignette: 'bg-[radial-gradient(ellipse_at_center,_transparent_68%,_rgba(15,23,42,0.06)_100%)]',
+          scanlines: 'bg-[linear-gradient(rgba(15,23,42,0)_50%,rgba(15,23,42,0.025)_50%)]',
+          exitBtn: 'border-slate-400 text-slate-900 hover:bg-slate-200 hover:border-slate-600',
+          topLabel: 'text-slate-900',
+          statusBg: 'border-slate-300',
+          statusText: 'text-slate-600',
+          mobileHint: 'text-slate-600',
+        }
+      : {
+          bg: 'bg-[#020502]',
+          textPrimary: 'text-green-400',
+          textSys: 'text-green-500/80',
+          textOut: 'text-green-400',
+          textErr: 'text-red-500 drop-shadow-[0_0_6px_rgba(239,68,68,0.6)]',
+          textCmd: 'text-white',
+          inputText: 'text-white',
+          caret: 'caret-green-400',
+          cursorBlock: 'bg-green-400',
+          promptColor: '#4ade80',
+          headerBorder: 'border-green-500/30',
+          vignette: 'bg-[radial-gradient(ellipse_at_center,_transparent_60%,_rgba(0,0,0,0.85)_100%)]',
+          scanlines: 'bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.3)_50%)]',
+          exitBtn: 'border-emerald-400/60 text-emerald-200 hover:bg-emerald-500/20 hover:border-emerald-300',
+          topLabel: 'text-emerald-200',
+          statusBg: 'border-green-500/20',
+          statusText: 'text-green-500/60',
+          mobileHint: 'text-zinc-500',
+        };
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className={`fixed inset-0 z-50 ${theme.bg} ${theme.textPrimary} font-mono text-xs sm:text-sm p-4 sm:p-8 h-[100dvh] overflow-y-auto selection:bg-green-500 selection:text-black flex flex-col justify-between`}
+      className={`fixed inset-0 z-50 ${theme.bg} ${theme.textPrimary} font-mono text-xs sm:text-sm p-4 sm:p-8 h-[100dvh] overflow-y-auto selection:bg-emerald-600 selection:text-white flex flex-col justify-between`}
       onClick={() => inputRef.current?.focus()}
     >
-      {/* CRT Scanline */}
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_60%,_rgba(0,0,0,0.85)_100%)]" />
+      {/* Vignette & Scanline */}
+      <div className={`pointer-events-none fixed inset-0 ${theme.vignette}`} />
       <div className={`pointer-events-none fixed inset-0 ${theme.scanlines} bg-[length:100%_4px]`} />
 
-      <div>
+      <div className="relative z-10">
         {/* Terminal Header Bar — high contrast */}
         <div className={`flex items-center justify-between pb-3 mb-4 sm:mb-5 border-b gap-2 ${theme.headerBorder}`}>
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Terminal className={`w-4 h-4 ${theme.textPrimary} animate-pulse shrink-0`} />
-            {/* >= 6:1 contrast header label */}
             <span className={`text-xs uppercase tracking-widest font-bold truncate ${theme.topLabel}`}>
               JAI NITHESH MAYUR M // INTERACTIVE SHELL
             </span>
           </div>
-          {/* EXIT CLI — >= 7:1 contrast, >= 40px touch target */}
           <button
             onClick={onExit}
             className={`flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-xs border rounded font-mono font-bold transition-all shrink-0 ${theme.exitBtn}`}
@@ -446,7 +473,7 @@ Attempting PDF download...`,
               </motion.div>
             ))}
             <div className="flex items-center gap-2 pt-2">
-              <span className={`inline-block w-2.5 h-4 ${isOverrideActive ? 'bg-rose-400' : 'bg-green-400'} animate-pulse`} />
+              <span className={`inline-block w-2.5 h-4 ${theme.cursorBlock} animate-pulse`} />
             </div>
           </div>
         )}
@@ -468,7 +495,7 @@ Attempting PDF download...`,
                   </div>
                 )}
                 {item.type === 'error' && (
-                  <pre className={`${theme.textErr} whitespace-pre-wrap font-mono font-bold drop-shadow-[0_0_6px_rgba(239,68,68,0.6)] break-words`}>
+                  <pre className={`${theme.textErr} whitespace-pre-wrap font-mono font-bold break-words`}>
                     {item.text}
                   </pre>
                 )}
@@ -476,14 +503,14 @@ Attempting PDF download...`,
             ))}
 
             {/* Input Line with ghost text */}
-            <div className="flex items-center gap-2 mt-4 text-white">
+            <div className="flex items-center gap-2 mt-4">
               <span className="font-bold shrink-0" style={{ color: theme.promptColor }}>
                 jainithesh@system:~$
               </span>
               <div className="relative flex-grow">
-                <span className="text-white font-mono">{inputVal}</span>
+                <span className={`${theme.inputText} font-mono`}>{inputVal}</span>
                 {ghost && (
-                  <span className={`font-mono opacity-30 ${theme.textPrimary}`}>{ghost}</span>
+                  <span className={`font-mono opacity-40 ${theme.textPrimary}`}>{ghost}</span>
                 )}
                 <input
                   ref={inputRef}
@@ -491,7 +518,7 @@ Attempting PDF download...`,
                   value={inputVal}
                   onChange={(e) => setInputVal(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  className="absolute inset-0 bg-transparent outline-none border-none text-transparent caret-green-400 font-mono w-full"
+                  className={`absolute inset-0 bg-transparent outline-none focus-visible:outline-none border-none text-transparent ${theme.caret} font-mono w-full`}
                   autoFocus
                   spellCheck={false}
                   autoComplete="off"
@@ -506,13 +533,13 @@ Attempting PDF download...`,
       </div>
 
       {/* Status bar — responsive wrapping */}
-      <div className={`mt-6 sm:mt-8 pt-3 sm:pt-4 border-t ${theme.statusBg} flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5 text-[10px] ${theme.statusText}`}>
+      <div className={`relative z-10 mt-6 sm:mt-8 pt-3 sm:pt-4 border-t ${theme.statusBg} flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5 text-[10px] ${theme.statusText}`}>
         <span className="flex items-center gap-1.5">
           <Shield className="w-3 h-3" />
           <span>SECURITY ENCLAVE: ENFORCED</span>
         </span>
         <span className="hidden sm:inline">TAB: autocomplete · ↑↓: history · 'help': commands · 'exit': return</span>
-        <span className="sm:hidden text-[9px] text-zinc-500">Type 'help' for commands · 'exit' to return</span>
+        <span className={`sm:hidden text-[9px] ${theme.mobileHint}`}>Type 'help' for commands · 'exit' to return</span>
       </div>
     </motion.div>
   );

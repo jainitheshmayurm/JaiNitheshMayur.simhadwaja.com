@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react';
+import { useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { hackathons } from '../data/portfolioData';
 import ScrambleText from './ScrambleText';
@@ -29,7 +29,7 @@ export default function CombatRecord() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-      className="relative py-14 sm:py-20 lg:py-24"
+      className="motion-reveal relative py-14 sm:py-20 lg:py-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -41,26 +41,26 @@ export default function CombatRecord() {
             duration={280}
           />
           <p className="section-subtitle">Hackathon Victories, CTF Showdowns & Competitive Programming</p>
-          <div className="w-16 h-px bg-white/20" />
+          <div className="w-16 h-px bg-slate-300 dark:bg-white/20" />
         </div>
 
         {/* Vertical Timeline */}
         <div className="relative">
           {/* Base Passive Track — left-aligned on mobile, centered on tablet/desktop */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-white/10 -translate-x-1/2" />
+          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-white/10 -translate-x-1/2" />
 
           {/* Glowing Active Fiber-Optic Beam */}
           <motion.div
-            className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[3px] -translate-x-1/2 bg-gradient-to-b from-indigo-500 via-cyan-400 to-indigo-600 origin-top shadow-[0_0_15px_#6366f1,0_0_30px_#06b6d4] z-10"
+            className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[3px] -translate-x-1/2 bg-gradient-to-b from-indigo-600 via-cyan-500 to-indigo-600 dark:from-indigo-500 dark:via-cyan-400 dark:to-indigo-600 origin-top shadow-[0_0_15px_#6366f1,0_0_30px_#06b6d4] z-10"
             style={{ scaleY: smoothProgress }}
           />
 
           {/* Glowing Leading Spark */}
           <motion.div
-            className="absolute left-4 md:left-1/2 w-3.5 h-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white z-30 pointer-events-none"
+            className="absolute left-4 md:left-1/2 w-3.5 h-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-600 dark:bg-white z-30 pointer-events-none"
             style={{
               top: sparkTop,
-              boxShadow: '0 0 12px #ffffff, 0 0 24px #6366f1, 0 0 40px #06b6d4',
+              boxShadow: '0 0 12px #6366f1, 0 0 24px #06b6d4',
             }}
           />
 
@@ -81,9 +81,9 @@ export default function CombatRecord() {
                     whileInView={{ scale: [0.8, 1.35, 1], opacity: 1 }}
                     viewport={{ once: true, amount: "some" }}
                     transition={{ duration: 0.3 }}
-                    className="flex items-center justify-center absolute left-4 md:left-1/2 top-8 w-5 h-5 rounded-full bg-obsidian border-2 border-indigo-400 -translate-x-1/2 z-20 shadow-[0_0_15px_rgba(99,102,241,0.8)]"
+                    className="motion-reveal flex items-center justify-center absolute left-4 md:left-1/2 top-8 w-5 h-5 rounded-full bg-white dark:bg-obsidian border-2 border-indigo-600 dark:border-indigo-400 -translate-x-1/2 z-20 shadow-[0_0_15px_rgba(99,102,241,0.5)] dark:shadow-[0_0_15px_rgba(99,102,241,0.8)]"
                   >
-                    <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#06b6d4] animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-cyan-500 dark:bg-cyan-400 shadow-[0_0_8px_#06b6d4] animate-pulse" />
                   </motion.div>
 
                   {/* Card — pl-10 on mobile so cards sit cleanly to the right of the left-4 spine */}
@@ -93,7 +93,7 @@ export default function CombatRecord() {
                     viewport={{ once: true, amount: "some" }}
                     transition={{ duration: 0.25, delay: 0.05 }}
                     onMouseEnter={() => sound.playHover()}
-                    className={`pl-10 md:pl-0 ${
+                    className={`motion-reveal pl-10 md:pl-0 ${
                       isEven
                         ? 'md:col-start-1 md:col-end-2'
                         : 'md:col-start-2 md:col-end-3'
@@ -103,22 +103,22 @@ export default function CombatRecord() {
                       {/* Badge & Date Row */}
                       <div className="flex items-center justify-between gap-3 mb-3 sm:mb-4">
                         <div className="flex items-center gap-2.5 sm:gap-3">
-                          <span className="text-2xl sm:text-3xl filter drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]" role="img" aria-label={entry.award}>
+                          <span className="text-2xl sm:text-3xl" role="img" aria-label={entry.award}>
                             {entry.badge}
                           </span>
-                          <span className="glass-pill inline-block px-2.5 sm:px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-indigo-400 border-indigo-500/30 bg-indigo-500/5">
+                          <span className="glass-pill inline-block px-2.5 sm:px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-indigo-700 dark:text-indigo-400 border-indigo-200 dark:border-indigo-500/30 bg-indigo-50 dark:bg-indigo-500/5 font-semibold">
                             {entry.award}
                           </span>
                         </div>
-                        <span className="font-mono text-xs text-muted/70">{entry.date}</span>
+                        <span className="font-mono text-xs text-slate-600 dark:text-muted/70">{entry.date}</span>
                       </div>
 
-                      <h3 className="text-lg sm:text-xl font-bold text-white mb-1 tracking-tight">
+                      <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-1 tracking-tight">
                         {entry.event}
                       </h3>
 
                       {entry.organizer && (
-                        <p className="font-mono text-xs text-muted/80 mb-2.5 sm:mb-3">
+                        <p className="font-mono text-xs text-slate-600 dark:text-muted/80 mb-2.5 sm:mb-3">
                           {entry.organizer}
                         </p>
                       )}
@@ -128,7 +128,7 @@ export default function CombatRecord() {
                       </p>
 
                       {entry.tags && (
-                        <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-2 border-t border-white/5">
+                        <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-2 border-t border-slate-200 dark:border-white/5">
                           {entry.tags.map((tag) => (
                             <span key={tag} className="tag-static text-[11px] sm:text-xs">
                               {tag}

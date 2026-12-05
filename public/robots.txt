@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jainitheshmayurm.me/sitemap.xml

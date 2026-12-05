@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { personalInfo, proofMetrics, socialLinks } from '../data/portfolioData';
-import MagneticButton from './MagneticButton';
 import SpotlightCard from './SpotlightCard';
 import TiltContainer from './TiltContainer';
 import { sound } from '../utils/audioSystem';
@@ -34,8 +33,8 @@ const SocialIcon = ({ type }) => {
 };
 
 const FallbackSilhouette = () => (
-  <div className="w-full h-full min-h-[220px] lg:min-h-[380px] flex items-center justify-center rounded-2xl bg-surface/50 border border-white/5">
-    <svg className="w-32 h-32 lg:w-48 lg:h-48 text-muted/20" fill="currentColor" viewBox="0 0 24 24">
+  <div className="w-full h-full min-h-[220px] lg:min-h-[380px] flex items-center justify-center rounded-2xl bg-slate-100 dark:bg-surface/50 border border-slate-200 dark:border-white/5">
+    <svg className="w-32 h-32 lg:w-48 lg:h-48 text-slate-400/40 dark:text-muted/20" fill="currentColor" viewBox="0 0 24 24">
       <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" />
     </svg>
   </div>
@@ -60,14 +59,16 @@ export default function Hero({ onOpenContact }) {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="order-1 lg:order-2 lg:col-span-5 w-full flex justify-center items-center"
+            className="motion-reveal order-1 lg:order-2 lg:col-span-5 w-full flex justify-center items-center"
           >
             <TiltContainer maxTilt={5} perspective={1000} className="relative w-full flex justify-center">
               <div className="relative w-44 sm:w-56 lg:w-auto mx-auto flex justify-center">
                 {!imgError ? (
                   <img
                     src="/TRNSBGME.png"
-                    alt="Jai Nithesh Mayur M — AI/ML Engineer, Bengaluru"
+                    alt="Jai Nithesh Mayur M — AI/ML Engineer, Full-Stack Developer & Cybersecurity Researcher, Bengaluru"
+                    loading="eager"
+                    fetchpriority="high"
                     className="animate-float rounded-2xl object-contain max-h-[240px] sm:max-h-[300px] lg:max-h-[68vh] w-auto transition-transform duration-700 hover:scale-[1.02] mx-auto select-none pointer-events-auto"
                     style={{
                       maskImage: 'linear-gradient(to bottom, black 72%, transparent 100%)',
@@ -87,7 +88,7 @@ export default function Hero({ onOpenContact }) {
             initial={{ opacity: 0, x: -25 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="order-2 lg:order-1 lg:col-span-7 w-full space-y-3 lg:space-y-3.5"
+            className="motion-reveal order-2 lg:order-1 lg:col-span-7 w-full space-y-3 lg:space-y-3.5"
           >
             <TiltContainer maxTilt={4} perspective={1200}>
               <SpotlightCard className="p-5 sm:p-6 lg:p-7 relative">
@@ -95,33 +96,26 @@ export default function Hero({ onOpenContact }) {
 
                 {/* Eyebrow */}
                 <div className="flex items-center gap-3">
-                  <span className="glass-pill inline-block px-3 py-1 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-zinc-300">
+                  <span className="glass-pill inline-block px-3 py-1 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-slate-700 dark:text-zinc-300">
                     BENGALURU · B.E. CSE (AI & ML)
                   </span>
                 </div>
 
-                {/* Name — high-contrast gradient, M never fades */}
+                {/* Name — high-contrast gradient in both themes */}
                 <h1 className="mt-2.5 sm:mt-3 leading-[1.08]">
-                  <span className="block text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.08]">
+                  <span className="block text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
                     JAI
                   </span>
-                  <span
-                    className="block text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent leading-[1.08]"
-                    style={{
-                      backgroundImage: 'linear-gradient(to right, #ffffff, #f4f4f5, #d4d4d8)',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                    }}
-                  >
+                  <span className="block text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-slate-700 to-slate-600 dark:from-white dark:via-zinc-100 dark:to-zinc-300 bg-clip-text text-transparent leading-[1.08]">
                     Nithesh Mayur M
                   </span>
                 </h1>
 
                 {/* Subtitle */}
-                <p className="mt-2 text-sm sm:text-base lg:text-lg font-medium text-white/90 leading-snug">
+                <p className="mt-2 text-sm sm:text-base lg:text-lg font-medium text-slate-800 dark:text-white/90 leading-snug">
                   {personalInfo.title}
                 </p>
-                <p className="mt-0.5 text-xs sm:text-sm font-mono text-zinc-400">
+                <p className="mt-0.5 text-xs sm:text-sm font-mono text-slate-600 dark:text-zinc-400">
                   {personalInfo.subtitle}
                 </p>
 
@@ -135,10 +129,10 @@ export default function Hero({ onOpenContact }) {
                   {proofMetrics.map((m) => (
                     <div
                       key={m.label}
-                      className="bg-white/[0.04] border border-white/[0.09] rounded-lg py-2 px-3 flex flex-col items-center justify-center text-center"
+                      className="bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.09] rounded-lg py-2 px-3 flex flex-col items-center justify-center text-center"
                     >
-                      <span className="font-mono text-xs font-bold text-white">{m.label}</span>
-                      <span className="font-mono text-[10px] text-zinc-400 mt-0.5">{m.sub}</span>
+                      <span className="font-mono text-xs font-bold text-slate-900 dark:text-white">{m.label}</span>
+                      <span className="font-mono text-[10px] text-slate-600 dark:text-zinc-400 mt-0.5">{m.sub}</span>
                     </div>
                   ))}
                 </div>
@@ -147,13 +141,13 @@ export default function Hero({ onOpenContact }) {
                 <div className="mt-3.5 lg:mt-4 flex flex-wrap gap-2.5">
                   <button
                     onClick={scrollToMissions}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-full bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition-all duration-150 shadow-lg hover:shadow-white/20"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-full bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-black font-semibold text-sm dark:hover:bg-zinc-200 transition-all duration-150 shadow-lg shadow-slate-900/10 dark:hover:shadow-white/20"
                   >
                     Explore Missions ↓
                   </button>
                   <button
                     onClick={() => { sound.playClick(); if (onOpenContact) onOpenContact(); }}
-                    className="w-full sm:w-auto glass-pill inline-flex items-center justify-center gap-2 py-2.5 px-5 text-sm font-semibold text-white border-white/25 hover:border-white/50 transition-all duration-150"
+                    className="w-full sm:w-auto glass-pill inline-flex items-center justify-center gap-2 py-2.5 px-5 text-sm font-semibold text-slate-900 dark:text-white border-slate-300 dark:border-white/25 hover:border-slate-400 dark:hover:border-white/50 transition-all duration-150"
                   >
                     Contact & Resume
                   </button>
@@ -170,7 +164,7 @@ export default function Hero({ onOpenContact }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onMouseEnter={() => sound.playHover()}
-                  className="glass-pill flex items-center justify-center gap-2 px-3.5 py-2 text-muted hover:text-white text-xs sm:text-sm font-mono shadow-sm transition-all duration-150 ease-out hover:-translate-y-0.5 min-h-[44px]"
+                  className="glass-pill flex items-center justify-center gap-2 px-3.5 py-2 text-slate-700 hover:text-slate-950 dark:text-muted dark:hover:text-white text-xs sm:text-sm font-mono shadow-sm transition-all duration-150 ease-out hover:-translate-y-0.5 min-h-[44px]"
                 >
                   <SocialIcon type={link.icon} />
                   <span>{link.name}</span>

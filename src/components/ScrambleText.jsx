@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { useInView } from 'framer-motion';
 import { cn } from '../utils/cn';
+import { isCrawler } from '../utils/isCrawler';
 
 const CHARS = '!<>-_\\/[]{}—=+*^?#________0123456789ABCDEF';
 
@@ -16,16 +17,16 @@ export default function ScrambleText({
   const isInView = useInView(containerRef, { once: true, amount: 0.2 });
   const hasAnimatedRef = useRef(false);
 
-  // Respect prefers-reduced-motion
+  // Respect prefers-reduced-motion and crawler visibility
   const prefersReduced = typeof window !== 'undefined'
-    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches || isCrawler()
     : false;
 
   useEffect(() => {
     if (!isInView || hasAnimatedRef.current) return;
     hasAnimatedRef.current = true;
 
-    // If reduced motion, just show text immediately
+    // If reduced motion or crawler, just show text immediately
     if (prefersReduced) {
       setDisplayText(text);
       return;

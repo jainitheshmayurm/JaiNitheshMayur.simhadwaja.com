@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -10,7 +11,7 @@ export default {
         obsidian: '#050505',
         surface: '#0a0a0a',
         primary: '#ffffff',
-        muted: '#a1a1aa',
+        muted: 'rgb(var(--color-muted) / <alpha-value>)',
         crimson: '#dc2626',
         violet: '#7c3aed',
       },

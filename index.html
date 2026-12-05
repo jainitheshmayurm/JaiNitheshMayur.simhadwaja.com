@@ -1,68 +1,166 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme = stored === 'light' ? 'light' : 'dark';
+          var root = document.documentElement;
+          root.classList.remove('light', 'dark');
+          root.classList.add(theme);
+          root.style.colorScheme = theme;
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = 'dark';
+        }
+      })();
+    </script>
+
     <title>Jai Nithesh Mayur M — AI/ML Engineer, Full-Stack Developer &amp; Cybersecurity Researcher</title>
-    <meta name="description" content="Portfolio of Jai Nithesh Mayur M (jainithesh) — AI &amp; ML Engineer, Full-Stack Developer, Cybersecurity &amp; Edge Robotics Researcher. B.E. CSE (AI &amp; ML), AMC Engineering College, Bengaluru. Class of 2029." />
+    <meta name="description" content="Portfolio of Jai Nithesh Mayur M (jainithesh) — AI &amp; ML Engineer, Full-Stack Developer, Cybersecurity &amp; Edge Robotics Researcher. B.E. CSE (AI &amp; ML), AMC Engineering College, Bengaluru. Class of 2029 (8.875 CGPA). 1st Prize Gen-Blaze '26, SIH '26, 7 Shipped Systems." />
     <meta name="author" content="Jai Nithesh Mayur M" />
-    <meta property="og:title" content="Jai Nithesh Mayur M — AI/ML Engineer &amp; Cybersecurity Researcher" />
-    <meta property="og:description" content="Portfolio of Jai Nithesh Mayur M — building privacy-respecting AI systems, active defense tools, and autonomous edge hardware." />
-    <meta property="og:image" content="https://jainitheshmayur.simhadwaja.com/TRNSBGME.png" />
-    <meta property="og:url" content="https://jainitheshmayur.simhadwaja.com" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+
+    <link rel="canonical" href="https://jainitheshmayurm.me/" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='22' fill='%23ffffff'%3EJNM.%3C/text%3E%3C/svg%3E" />
+
+    <!-- Open Graph -->
+    <meta property="og:url" content="https://jainitheshmayurm.me/" />
     <meta property="og:type" content="website" />
-    <link rel="canonical" href="https://jainitheshmayur.simhadwaja.com" />
+    <meta property="og:site_name" content="Jai Nithesh Mayur M — Portfolio" />
+    <meta property="og:title" content="Jai Nithesh Mayur M — AI/ML Engineer &amp; Cybersecurity Researcher" />
+    <meta property="og:description" content="Portfolio of Jai Nithesh Mayur M — building privacy-respecting AI systems, active defense tools, full-stack web apps, and autonomous edge hardware." />
+    <meta property="og:image" content="https://jainitheshmayurm.me/TRNSBGME.png" />
+    <meta property="og:image:alt" content="Jai Nithesh Mayur M — AI/ML Engineer, Bengaluru" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jai Nithesh Mayur M — AI/ML Engineer &amp; Cybersecurity Researcher" />
+    <meta name="twitter:description" content="Portfolio of Jai Nithesh Mayur M — building privacy-respecting AI systems, active defense tools, full-stack web apps, and autonomous edge hardware." />
+    <meta name="twitter:image" content="https://jainitheshmayurm.me/TRNSBGME.png" />
 
     <!-- Google Fonts: Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 
-    <!-- JSON-LD Person Schema — V4 -->
+    <!-- JSON-LD Structured Data Graph -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Jai Nithesh Mayur M",
-      "alternateName": "jainithesh",
-      "identifier": "1AM25CI056",
-      "email": "mailto:m.jainitheshmayur@gmail.com",
-      "url": "https://jainitheshmayur.simhadwaja.com",
-      "image": "https://jainitheshmayur.simhadwaja.com/TRNSBGME.png",
-      "jobTitle": "AI & ML Engineering Student",
-      "description": "AI & ML Engineer, Full-Stack Developer, Cybersecurity & Edge Robotics Researcher. B.E. CSE (AI & ML) at AMC Engineering College, Bengaluru (VTU, Class of 2029).",
-      "affiliation": {
-        "@type": "CollegeOrUniversity",
-        "name": "AMC Engineering College (Autonomous)",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Bengaluru",
-          "addressRegion": "Karnataka",
-          "addressCountry": "IN"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://jainitheshmayurm.me/#website",
+          "url": "https://jainitheshmayurm.me/",
+          "name": "Jai Nithesh Mayur M — Portfolio",
+          "description": "Official portfolio of Jai Nithesh Mayur M (jainithesh) — AI & ML Engineer, Full-Stack Developer, Cybersecurity & Edge Robotics Researcher.",
+          "publisher": {
+            "@id": "https://jainitheshmayurm.me/#person"
+          }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://jainitheshmayurm.me/#profilepage",
+          "url": "https://jainitheshmayurm.me/",
+          "name": "Jai Nithesh Mayur M — AI/ML Engineer, Full-Stack Developer & Cybersecurity Researcher",
+          "dateModified": "2026-12-05",
+          "isPartOf": {
+            "@id": "https://jainitheshmayurm.me/#website"
+          },
+          "mainEntity": {
+            "@id": "https://jainitheshmayurm.me/#person"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://jainitheshmayurm.me/#person",
+          "name": "Jai Nithesh Mayur M",
+          "alternateName": "jainithesh",
+          "identifier": "1AM25CI056",
+          "email": "mailto:m.jainitheshmayur@gmail.com",
+          "url": "https://jainitheshmayurm.me/",
+          "image": "https://jainitheshmayurm.me/TRNSBGME.png",
+          "jobTitle": "AI & ML Engineering Student",
+          "description": "AI & ML Engineer, Full-Stack Systems Developer, Active-Defense Cybersecurity & Edge Robotics Researcher. B.E. CSE (AI & ML) at AMC Engineering College (Autonomous, VTU), Bengaluru, Class of 2029 (First-Year CGPA: 8.875). 1st Prize Gen-Blaze '26, SIH '26, 7 Shipped Systems.",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "AMC Engineering College (Autonomous)",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Bengaluru",
+              "addressRegion": "Karnataka",
+              "addressCountry": "IN"
+            }
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "AMC Engineering College (Autonomous), affiliated with Visvesvaraya Technological University (VTU)"
+          },
+          "knowsAbout": [
+            "Artificial Intelligence",
+            "Machine Learning",
+            "Full-Stack Systems",
+            "Cybersecurity",
+            "Edge Robotics",
+            "PyTorch",
+            "React.js",
+            "ESP32",
+            "Unity"
+          ],
+          "sibling": {
+            "@type": "Person",
+            "name": "Jai Nitin Mayur M",
+            "alternateName": "jainitin",
+            "description": "Twin brother and frequent hackathon collaborator. Distinct individual with separate profile (jainitinmayurm.me) — never merge profiles."
+          },
+          "sameAs": [
+            "https://github.com/jainitheshmayurm",
+            "https://www.linkedin.com/in/jainitheshmayurm/",
+            "http://jainitheshmayur.simhadwaja.com/",
+            "https://x.com/jainitheshmayur",
+            "https://www.facebook.com/jainitheshmayur/"
+          ]
         }
-      },
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "AMC Engineering College (Autonomous), affiliated with Visvesvaraya Technological University (VTU)"
-      },
-      "knowsAbout": ["Artificial Intelligence", "Machine Learning", "Cybersecurity", "Full-Stack Development", "Edge Robotics", "PyTorch", "React.js", "ESP32", "Unity"],
-      "sibling": {
-        "@type": "Person",
-        "name": "Jai Nitin Mayur M",
-        "alternateName": "jainitin",
-        "description": "Twin brother and frequent hackathon collaborator. Also a B.E. CSE (AI & ML) student at AMC Engineering College, Bengaluru (VTU, Class of 2029). Distinct individual — do not merge profiles."
-      },
-      "sameAs": [
-        "https://www.linkedin.com/in/jainitheshmayurm/",
-        "https://github.com/jainitheshmayurm",
-        "https://x.com/jainitheshmayur",
-        "https://www.facebook.com/jainitheshmayur/"
       ]
     }
     </script>
   </head>
-  <body class="bg-obsidian text-white antialiased font-sans overflow-x-hidden">
+  <body class="bg-white text-slate-900 dark:bg-obsidian dark:text-white antialiased font-sans overflow-x-clip">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:860px;margin:2rem auto;padding:1.5rem;font-family:system-ui,sans-serif;line-height:1.6;">
+        <h1>Jai Nithesh Mayur M (jainithesh)</h1>
+        <p><strong>AI &amp; ML Developer · Full-Stack Systems · Cybersecurity &amp; Edge Robotics</strong></p>
+        <p>
+          B.E. in Computer Science &amp; Engineering (Artificial Intelligence &amp; Machine Learning) at
+          AMC Engineering College (Autonomous, VTU), Bengaluru — Class of 2029 (First-Year CGPA: 8.875, USN: 1AM25CI056).
+        </p>
+        <h2>Highlights</h2>
+        <ul>
+          <li>1st Prize Overall — Gen-Blaze Hackathon '26 (Meeting Slot Booking System with PostgreSQL SERIALIZABLE conflict detection)</li>
+          <li>Smart India Hackathon (SIH '26) — BEL Problem Statement 26127 (SENTINEL / TRAJEX privacy-preserving city-scale ANPR engine)</li>
+          <li>7 Shipped Systems across AI/ML, Full-Stack Web, Active-Defense Cybersecurity (HackZion V.3), Edge Robotics (SMART HERS), Healthcare (Smart Health Link), Autonomous Video Pipeline, and Unity 6.3 LTS Game Development</li>
+        </ul>
+        <h2>Identity &amp; Verification</h2>
+        <p>
+          Canonical Site: <a href="https://jainitheshmayurm.me/">https://jainitheshmayurm.me/</a> ·
+          Email: <a href="mailto:m.jainitheshmayur@gmail.com">m.jainitheshmayur@gmail.com</a> ·
+          GitHub: <a href="https://github.com/jainitheshmayurm">github.com/jainitheshmayurm</a> ·
+          LinkedIn: <a href="https://www.linkedin.com/in/jainitheshmayurm/">linkedin.com/in/jainitheshmayurm</a>
+        </p>
+        <p>
+          Note: Jai Nithesh Mayur M (USN 1AM25CI056, alias jainithesh) is a distinct individual from his twin brother
+          and collaborator Jai Nitin Mayur M (alias jainitin).
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

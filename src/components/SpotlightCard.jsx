@@ -5,7 +5,7 @@ import { cn } from '../utils/cn';
 export default function SpotlightCard({
   children,
   className = '',
-  spotlightColor = 'rgba(255, 255, 255, 0.08)',
+  spotlightColor = 'var(--spotlight-color, rgba(255, 255, 255, 0.08))',
   spotlightSize = 400,
   ...props
 }) {
@@ -46,7 +46,7 @@ export default function SpotlightCard({
       <motion.div
         className="pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100 z-0"
         style={{
-          border: '1px solid rgba(255, 255, 255, 0.18)',
+          border: '1px solid var(--spotlight-border, rgba(255, 255, 255, 0.18))',
           maskImage: useMotionTemplate`radial-gradient(${spotlightSize * 0.75}px circle at ${mouseX}px ${mouseY}px, black 30%, transparent 65%)`,
           WebkitMaskImage: useMotionTemplate`radial-gradient(${spotlightSize * 0.75}px circle at ${mouseX}px ${mouseY}px, black 30%, transparent 65%)`,
         }}

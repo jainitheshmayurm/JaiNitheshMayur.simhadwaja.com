@@ -13,7 +13,7 @@ function getParticleCount() {
   return Math.floor(Math.random() * (PARTICLE_COUNT_MAX - PARTICLE_COUNT_MIN + 1)) + PARTICLE_COUNT_MIN;
 }
 
-export default function ParticleNetwork({ isOverrideActive }) {
+export default function ParticleNetwork({ isOverrideActive, theme = 'dark' }) {
   const canvasRef = useRef(null);
   const mouseRef = useRef({ x: -1000, y: -1000 });
   const animRef = useRef(null);
@@ -21,6 +21,11 @@ export default function ParticleNetwork({ isOverrideActive }) {
   const wispsRef = useRef([]);
   const bfsTimerRef = useRef(null);
   const scrollOffsetRef = useRef(0);
+  const themeRef = useRef(theme);
+
+  useEffect(() => {
+    themeRef.current = theme;
+  }, [theme]);
 
   const initParticles = useCallback((width, height) => {
     const count = getParticleCount();
@@ -45,14 +50,14 @@ export default function ParticleNetwork({ isOverrideActive }) {
       x: Math.random() * width,
       y: height + Math.random() * 50,
       vx: (Math.random() - 0.5) * 0.8,
-      vy: -(Math.random() * 1.8 + 0.8), // upward drift
+      vy: -(Math.random() * 1.8 + 0.8),
       radius: Math.random() * 3 + 2,
       maxRadius: Math.random() * 20 + 12,
       growth: Math.random() * 0.08 + 0.04,
       opacity: Math.random() * 0.7 + 0.3,
       maxOpacity: Math.random() * 0.7 + 0.3,
       decay: Math.random() * 0.004 + 0.002,
-      color: Math.random() > 0.4 ? '124, 58, 237' : '220, 38, 38', // Violet / Crimson
+      color: Math.random() > 0.4 ? '124, 58, 237' : '220, 38, 38',
       wobbleSpeed: Math.random() * 0.02 + 0.01,
       wobbleAmp: Math.random() * 1.5 + 0.5,
       age: 0,
@@ -83,7 +88,7 @@ export default function ParticleNetwork({ isOverrideActive }) {
       if (isOverrideActive && wispsRef.current.length === 0) {
         for (let i = 0; i < 70; i++) {
           const w = spawnWisp(width, height);
-          w.y = Math.random() * height; // spread initial wisps
+          w.y = Math.random() * height;
           wispsRef.current.push(w);
         }
       }
@@ -98,7 +103,6 @@ export default function ParticleNetwork({ isOverrideActive }) {
     }
 
     const handleScroll = () => {
-      // 0.4x speed for 3D parallax depth
       scrollOffsetRef.current = window.scrollY * 0.4;
     };
 
@@ -170,12 +174,12 @@ export default function ParticleNetwork({ isOverrideActive }) {
       ctx.clearRect(0, 0, width, height);
       const mouse = mouseRef.current;
       const scrollYOffset = scrollOffsetRef.current;
+      const isLight = themeRef.current === 'light' && !isOverrideActive;
 
       if (isOverrideActive) {
         // ============================================================
         // SHADOW MONARCH AWAKENING: Upward-Drifting Shadow Wisps
         // ============================================================
-        // Top off wisps
         while (wispsRef.current.length < 85) {
           wispsRef.current.push(spawnWisp(width, height));
         }
@@ -192,7 +196,6 @@ export default function ParticleNetwork({ isOverrideActive }) {
 
           w.opacity -= w.decay;
 
-          // Parallax y render
           const renderY = (w.y - (scrollYOffset % height) + height) % height;
 
           if (w.opacity <= 0 || renderY < -30) {
@@ -200,7 +203,6 @@ export default function ParticleNetwork({ isOverrideActive }) {
             continue;
           }
 
-          // Draw smoky wisp radial gradient
           const grad = ctx.createRadialGradient(
             w.x,
             renderY,
@@ -224,12 +226,9 @@ export default function ParticleNetwork({ isOverrideActive }) {
         // ============================================================
         const particles = particlesRef.current;
 
-        // Update positions
         for (const p of particles) {
-          // Parallax adjusted y
           const effectiveY = (p.y - (scrollYOffset % height) + height) % height;
 
-          // Cursor repulsion
           const dx = p.x - mouse.x;
           const dy = effectiveY - mouse.y;
           const dist = Math.hypot(dx, dy);
@@ -275,8 +274,10 @@ export default function ParticleNetwork({ isOverrideActive }) {
               ctx.beginPath();
               ctx.moveTo(pi.x, piY);
               ctx.lineTo(pj.x, pjY);
-              ctx.strokeStyle = `rgba(255, 255, 255, ${edgeOpacity + highlightBoost})`;
-              ctx.lineWidth = 0.55;
+              ctx.strokeStyle = isLight
+                ? `rgba(71, 85, 105, ${edgeOpacity * 1.45 + highlightBoost * 0.65})`
+                : `rgba(255, 255, 255, ${edgeOpacity + highlightBoost})`;
+              ctx.lineWidth = isLight ? 0.65 : 0.55;
               ctx.stroke();
             }
           }
@@ -288,13 +289,17 @@ export default function ParticleNetwork({ isOverrideActive }) {
 
           ctx.beginPath();
           ctx.arc(p.x, py, p.radius, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
+          ctx.fillStyle = isLight
+            ? `rgba(30, 41, 59, ${Math.min(p.opacity * 0.65, 0.72)})`
+            : `rgba(255, 255, 255, ${p.opacity})`;
           ctx.fill();
 
           if (p.highlight > 0.1) {
             ctx.beginPath();
             ctx.arc(p.x, py, p.radius + 3.5, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 255, 255, ${p.highlight * 0.35})`;
+            ctx.fillStyle = isLight
+              ? `rgba(79, 70, 229, ${p.highlight * 0.25})`
+              : `rgba(255, 255, 255, ${p.highlight * 0.35})`;
             ctx.fill();
           }
         }

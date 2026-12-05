@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
-export default function CustomCursor({ isOverrideActive }) {
+export default function CustomCursor({ isOverrideActive, theme = 'dark' }) {
   const [isVisible, setIsVisible] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
@@ -94,8 +94,13 @@ export default function CustomCursor({ isOverrideActive }) {
 
   if (isTouchDevice || !isVisible) return null;
 
-  const accentColor = isOverrideActive ? '#dc2626' : '#ffffff';
-  const ringColor = isOverrideActive ? 'rgba(220, 38, 38, 0.65)' : 'rgba(255, 255, 255, 0.45)';
+  const isLight = theme === 'light' && !isOverrideActive;
+  const accentColor = isOverrideActive ? '#dc2626' : isLight ? '#0f172a' : '#ffffff';
+  const ringColor = isOverrideActive
+    ? 'rgba(220, 38, 38, 0.65)'
+    : isLight
+      ? 'rgba(15, 23, 42, 0.35)'
+      : 'rgba(255, 255, 255, 0.45)';
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[99999] overflow-hidden select-none">
@@ -111,7 +116,11 @@ export default function CustomCursor({ isOverrideActive }) {
           height: isClicking ? 5 : 8,
           backgroundColor: '#ffffff',
           mixBlendMode: 'difference',
-          boxShadow: isOverrideActive ? '0 0 10px #dc2626' : '0 0 8px rgba(255, 255, 255, 0.8)',
+          boxShadow: isOverrideActive
+            ? '0 0 10px #dc2626'
+            : isLight
+              ? '0 0 6px rgba(15, 23, 42, 0.3)'
+              : '0 0 8px rgba(255, 255, 255, 0.8)',
         }}
         transition={{ type: 'spring', damping: 34, stiffness: 550 }}
       />
@@ -127,7 +136,6 @@ export default function CustomCursor({ isOverrideActive }) {
         }}
       >
         {isHovering ? (
-          // Bracket state: positioned to frame element perimeter
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1.1, opacity: 1, rotate: isClicking ? 45 : 0 }}
@@ -153,7 +161,9 @@ export default function CustomCursor({ isOverrideActive }) {
               borderColor: ringColor,
               boxShadow: isOverrideActive
                 ? '0 0 12px rgba(220, 38, 38, 0.3)'
-                : '0 0 12px rgba(255, 255, 255, 0.12)',
+                : isLight
+                  ? '0 0 10px rgba(15, 23, 42, 0.14)'
+                  : '0 0 12px rgba(255, 255, 255, 0.12)',
             }}
           />
         )}

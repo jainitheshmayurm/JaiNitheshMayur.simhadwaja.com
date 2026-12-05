@@ -4,8 +4,9 @@ import { personalInfo } from '../data/portfolioData';
 import { sound } from '../utils/audioSystem';
 
 // SVG Architecture Diagram renderer
-function ArchDiagram({ nodes, edges }) {
+function ArchDiagram({ nodes, edges, theme = 'dark' }) {
   const W = 640, H = 180;
+  const isLight = theme === 'light';
 
   return (
     <svg
@@ -16,11 +17,19 @@ function ArchDiagram({ nodes, edges }) {
       aria-label="System architecture diagram"
     >
       {/* Background */}
-      <rect width={W} height={H} fill="#050505" rx="8" />
+      <rect width={W} height={H} fill={isLight ? '#f8fafc' : '#050505'} rx="8" />
 
       {/* Grid lines */}
       {[40, 80, 120, 160].map((y) => (
-        <line key={y} x1="0" y1={y} x2={W} y2={y} stroke="rgba(255,255,255,0.03)" strokeWidth="1" />
+        <line
+          key={y}
+          x1="0"
+          y1={y}
+          x2={W}
+          y2={y}
+          stroke={isLight ? 'rgba(15,23,42,0.06)' : 'rgba(255,255,255,0.03)'}
+          strokeWidth="1"
+        />
       ))}
 
       {/* Edges */}
@@ -36,14 +45,14 @@ function ArchDiagram({ nodes, edges }) {
             <path
               d={`M ${x1} ${y1} C ${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`}
               fill="none"
-              stroke="rgba(99,102,241,0.5)"
+              stroke={isLight ? 'rgba(79,70,229,0.55)' : 'rgba(99,102,241,0.5)'}
               strokeWidth="1.5"
               strokeDasharray="4 3"
             />
             {/* Arrowhead */}
             <polygon
               points={`${x2},${y2} ${x2 - 7},${y2 - 4} ${x2 - 7},${y2 + 4}`}
-              fill="rgba(99,102,241,0.7)"
+              fill={isLight ? 'rgba(79,70,229,0.8)' : 'rgba(99,102,241,0.7)'}
             />
           </g>
         );
@@ -60,8 +69,8 @@ function ArchDiagram({ nodes, edges }) {
               width="68"
               height={lines.length > 1 ? '44' : '32'}
               rx="6"
-              fill={node.color + '22'}
-              stroke={node.color + 'aa'}
+              fill={node.color + (isLight ? '18' : '22')}
+              stroke={node.color + (isLight ? 'cc' : 'aa')}
               strokeWidth="1"
             />
             {lines.map((line, li) => (
@@ -74,7 +83,7 @@ function ArchDiagram({ nodes, edges }) {
                 fontSize="9"
                 fontWeight="600"
                 fontFamily="ui-monospace, monospace"
-                fill={node.color}
+                fill={isLight ? '#0f172a' : node.color}
               >
                 {line}
               </text>
@@ -86,7 +95,7 @@ function ArchDiagram({ nodes, edges }) {
   );
 }
 
-export default function ProjectDrawer({ project, onClose }) {
+export default function ProjectDrawer({ project, onClose, theme = 'dark' }) {
   const overlayRef = useRef(null);
 
   // Escape key + click outside
@@ -117,7 +126,7 @@ export default function ProjectDrawer({ project, onClose }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[200] bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 z-[200] bg-slate-900/40 dark:bg-black/70 backdrop-blur-sm"
             onClick={onClose}
             aria-hidden="true"
           />
@@ -133,36 +142,30 @@ export default function ProjectDrawer({ project, onClose }) {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: '100%', opacity: 0 }}
             transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-            className="fixed top-0 right-0 bottom-0 z-[201] w-full sm:max-w-2xl h-[100dvh] overflow-y-auto font-sans flex flex-col"
-            style={{
-              background: 'rgba(5, 5, 5, 0.97)',
-              backdropFilter: 'blur(24px)',
-              borderLeft: '1px solid rgba(255,255,255,0.1)',
-              boxShadow: '-20px 0 60px rgba(0,0,0,0.5)',
-            }}
+            className="fixed top-0 right-0 bottom-0 z-[201] w-full sm:max-w-2xl h-[100dvh] overflow-y-auto font-sans flex flex-col bg-white/95 dark:bg-[#050505]/95 backdrop-blur-2xl border-l border-slate-200 dark:border-white/10 shadow-[-20px_0_60px_rgba(15,23,42,0.18)] dark:shadow-[-20px_0_60px_rgba(0,0,0,0.5)]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Sticky Header with visible [×] close button */}
-            <div className="sticky top-0 z-30 backdrop-blur-2xl bg-obsidian/95 border-b border-white/10 p-5 sm:p-6 flex items-start justify-between gap-4">
+            <div className="sticky top-0 z-30 backdrop-blur-2xl bg-white/95 dark:bg-obsidian/95 border-b border-slate-200 dark:border-white/10 p-5 sm:p-6 flex items-start justify-between gap-4">
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300">
+                  <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 dark:bg-indigo-500/15 dark:border-indigo-500/30 dark:text-indigo-300">
                     {project.date}
                   </span>
-                  <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-zinc-300">
+                  <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 dark:bg-white/[0.05] dark:border-white/10 dark:text-zinc-300">
                     {project.category}
                   </span>
                 </div>
-                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white leading-tight">
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight">
                   {project.codename}
                 </h2>
                 {project.subtitle && (
-                  <p className="font-mono text-xs sm:text-sm text-indigo-400 mt-1">{project.subtitle}</p>
+                  <p className="font-mono text-xs sm:text-sm text-indigo-600 dark:text-indigo-400 mt-1">{project.subtitle}</p>
                 )}
               </div>
               <button
                 onClick={onClose}
-                className="shrink-0 w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg border border-white/15 text-zinc-200 hover:text-white hover:border-white/35 hover:bg-white/10 transition-all font-mono text-lg font-bold"
+                className="shrink-0 w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 dark:border-white/15 dark:text-zinc-200 dark:hover:text-white dark:hover:border-white/35 dark:hover:bg-white/10 transition-all font-mono text-lg font-bold"
                 aria-label="Close drawer"
               >
                 ×
@@ -170,9 +173,8 @@ export default function ProjectDrawer({ project, onClose }) {
             </div>
 
             <div className="p-5 sm:p-8 flex-1">
-
               {/* Quick links */}
-              <div className="flex flex-wrap gap-2 mb-8 pb-6 border-b border-white/8">
+              <div className="flex flex-wrap gap-2 mb-8 pb-6 border-b border-slate-200 dark:border-white/8">
                 <a
                   href={project.github}
                   target="_blank"
@@ -197,12 +199,10 @@ export default function ProjectDrawer({ project, onClose }) {
 
               {/* Engineering Problem */}
               <div className="mb-8">
-                <h3 className="font-mono text-xs uppercase tracking-widest text-indigo-400 mb-3">
+                <h3 className="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-3 font-semibold">
                   // Engineering Problem & Constraints
                 </h3>
-                <div
-                  className="text-sm text-zinc-300 leading-relaxed max-w-[82ch] p-4 rounded-lg bg-white/[0.03] border border-white/[0.07]"
-                >
+                <div className="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed max-w-[82ch] p-4 rounded-lg bg-slate-50 border border-slate-200 dark:bg-white/[0.03] dark:border-white/[0.07]">
                   {project.architecture?.problem || project.description}
                 </div>
               </div>
@@ -210,13 +210,14 @@ export default function ProjectDrawer({ project, onClose }) {
               {/* Architecture Diagram */}
               {project.architecture && (
                 <div className="mb-8">
-                  <h3 className="font-mono text-xs uppercase tracking-widest text-indigo-400 mb-3">
+                  <h3 className="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-3 font-semibold">
                     // System Architecture
                   </h3>
-                  <div className="rounded-xl overflow-x-auto no-scrollbar border border-white/[0.08] bg-black/60 p-3 sm:p-4">
+                  <div className="rounded-xl overflow-x-auto no-scrollbar border border-slate-200 bg-slate-50 dark:border-white/[0.08] dark:bg-black/60 p-3 sm:p-4">
                     <ArchDiagram
                       nodes={project.architecture.nodes}
                       edges={project.architecture.edges}
+                      theme={theme}
                     />
                   </div>
                 </div>
@@ -225,13 +226,13 @@ export default function ProjectDrawer({ project, onClose }) {
               {/* Key Outcomes */}
               {project.architecture?.outcomes && (
                 <div className="mb-8">
-                  <h3 className="font-mono text-xs uppercase tracking-widest text-indigo-400 mb-3">
+                  <h3 className="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-3 font-semibold">
                     // Key Engineering Outcomes
                   </h3>
                   <ul className="space-y-2 max-w-[82ch]">
                     {project.architecture.outcomes.map((o, i) => (
-                      <li key={i} className="flex items-start gap-3 text-sm text-zinc-300">
-                        <span className="text-emerald-400 font-bold mt-0.5 shrink-0">→</span>
+                      <li key={i} className="flex items-start gap-3 text-sm text-slate-700 dark:text-zinc-300">
+                        <span className="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5 shrink-0">→</span>
                         <span className="leading-relaxed">{o}</span>
                       </li>
                     ))}
@@ -241,7 +242,7 @@ export default function ProjectDrawer({ project, onClose }) {
 
               {/* Full Stack */}
               <div>
-                <h3 className="font-mono text-xs uppercase tracking-widest text-indigo-400 mb-3">
+                <h3 className="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-3 font-semibold">
                   // Full Stack Breakdown
                 </h3>
                 <div className="flex flex-wrap gap-2">

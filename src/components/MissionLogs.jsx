@@ -13,7 +13,7 @@ const FILTER_TABS = [
   { label: 'ROBOTICS & GAME DEV', value: 'ROBOTICS & GAME DEV' },
 ];
 
-function getGridClass(index, filtered, total) {
+function getGridClass(index, filtered) {
   if (filtered !== 'ALL') {
     return 'col-span-1 sm:col-span-1 lg:col-span-3';
   }
@@ -43,7 +43,7 @@ export default function MissionLogs({ onOpenDrawer }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-      className="relative py-14 sm:py-20 lg:py-24"
+      className="motion-reveal relative py-14 sm:py-20 lg:py-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -55,7 +55,7 @@ export default function MissionLogs({ onOpenDrawer }) {
             duration={280}
           />
           <p className="section-subtitle">Featured Systems, Active Defense & Autonomous Hardware</p>
-          <div className="w-16 h-px bg-white/20" />
+          <div className="w-16 h-px bg-slate-300 dark:bg-white/20" />
         </div>
 
         {/* Category Filter Bar — horizontally scrollable with hidden scrollbar on narrow screens */}
@@ -69,14 +69,14 @@ export default function MissionLogs({ onOpenDrawer }) {
                 onClick={() => { sound.playClick(); setActiveFilter(tab.value); }}
                 className={`shrink-0 whitespace-nowrap min-h-[40px] relative font-mono text-xs tracking-widest px-3.5 sm:px-4 py-2 rounded-full transition-all duration-200 border ${
                   isActive
-                    ? 'bg-white text-black border-white font-semibold'
-                    : 'border-white/15 text-zinc-400 hover:text-white hover:border-white/30 bg-white/[0.03]'
+                    ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-black dark:border-white font-semibold'
+                    : 'border-slate-200 text-slate-600 hover:text-slate-950 hover:border-slate-300 bg-slate-100/80 dark:border-white/15 dark:text-zinc-400 dark:hover:text-white dark:hover:border-white/30 dark:bg-white/[0.03]'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="mission-filter"
-                    className="absolute inset-0 bg-white rounded-full"
+                    className="absolute inset-0 bg-slate-900 dark:bg-white rounded-full"
                     style={{ zIndex: -1 }}
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
@@ -95,7 +95,7 @@ export default function MissionLogs({ onOpenDrawer }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-6 items-stretch"
+            className="motion-reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-6 items-stretch"
             layout
           >
             {filtered.map((project, idx) => (
@@ -107,31 +107,32 @@ export default function MissionLogs({ onOpenDrawer }) {
                 viewport={{ once: true, amount: "some" }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.25, delay: idx * 0.04 }}
-                className={getGridClass(idx, activeFilter, filtered.length)}
+                className={`motion-reveal ${getGridClass(idx, activeFilter)}`}
               >
                 <SpotlightCard className="p-5 sm:p-6 flex flex-col h-full group relative overflow-hidden">
                   {/* Subtle border-beam glow */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-2xl"
+                  <div
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-2xl"
                     style={{
-                      background: 'radial-gradient(300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.03), transparent 70%)',
+                      background: 'radial-gradient(300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spotlight-color, rgba(255,255,255,0.03)), transparent 70%)',
                     }}
                   />
 
                   {/* Header */}
                   <div className="relative z-10 flex items-start justify-between gap-3 mb-3">
                     <div className="min-w-0">
-                      <h3 className="text-lg sm:text-xl font-bold text-white leading-tight">
+                      <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-tight">
                         {project.codename}
                       </h3>
                       {project.subtitle && (
-                        <p className="font-mono text-xs text-indigo-400 mt-1 font-medium">
+                        <p className="font-mono text-xs text-indigo-600 dark:text-indigo-400 mt-1 font-medium">
                           {project.subtitle}
                         </p>
                       )}
                     </div>
                     <div className="flex flex-col items-end gap-1.5 shrink-0">
                       <span className="tag-static whitespace-nowrap text-[10px] sm:text-xs">{project.date}</span>
-                      <span className="tag-static whitespace-nowrap text-[10px] sm:text-xs text-indigo-300/70">{project.category}</span>
+                      <span className="tag-static whitespace-nowrap text-[10px] sm:text-xs text-indigo-700 dark:text-indigo-300/70">{project.category}</span>
                     </div>
                   </div>
 
