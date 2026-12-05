@@ -1,8 +1,8 @@
-// Detects search engines, social link unfurlers, AI crawlers, and headless automation
+// Detects search engines, inspection tools, social unfurlers, AI crawlers, and headless automation
 // so animated sections render immediately at full visibility without scrolling.
 
 const CRAWLER_UA_REGEX =
-  /Googlebot|Bingbot|DuckDuckBot|Applebot|LinkedInBot|Twitterbot|facebookexternalhit|GPTBot|OAI-SearchBot|PerplexityBot|ClaudeBot|HeadlessChrome/i;
+  /Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|Bingbot|BingPreview|DuckDuckBot|Applebot|LinkedInBot|Twitterbot|facebookexternalhit|GPTBot|OAI-SearchBot|PerplexityBot|ClaudeBot|HeadlessChrome/i;
 
 export function isCrawler() {
   if (typeof window === 'undefined' || typeof navigator === 'undefined') {

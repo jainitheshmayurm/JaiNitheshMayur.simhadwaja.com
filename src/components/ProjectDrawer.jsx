@@ -174,7 +174,7 @@ export default function ProjectDrawer({ project, onClose, theme = 'dark' }) {
 
             <div className="p-5 sm:p-8 flex-1">
               {/* Quick links */}
-              <div className="flex flex-wrap gap-2 mb-8 pb-6 border-b border-slate-200 dark:border-white/8">
+              <div className="flex flex-wrap gap-2 mb-8 pb-6 border-b border-slate-200 dark:border-white/10">
                 <a
                   href={project.github}
                   target="_blank"

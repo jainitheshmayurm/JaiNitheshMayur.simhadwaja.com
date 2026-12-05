@@ -1,16 +1,19 @@
 import { motion } from 'framer-motion';
-import { education, workstation, devTools } from '../data/portfolioData';
+import { education, engineeringProfile, devTools } from '../data/portfolioData';
 import ScrambleText from './ScrambleText';
 import SpotlightCard from './SpotlightCard';
 import { sound } from '../utils/audioSystem';
+import { isCrawler } from '../utils/isCrawler';
 
 export default function Trajectory() {
+  const crawler = isCrawler();
+
   return (
     <motion.section
       id="trajectory"
-      initial={{ opacity: 0, y: 16 }}
+      initial={crawler ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: "some" }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
       className="motion-reveal relative py-14 sm:py-20 lg:py-24"
     >
@@ -18,21 +21,21 @@ export default function Trajectory() {
         {/* Section Header */}
         <div className="mb-8 sm:mb-12">
           <ScrambleText
-            text="04 // TRAJECTORY & RIG"
+            text="04 // TRAJECTORY & PROFILE"
             as="h2"
             className="section-heading"
             duration={280}
           />
-          <p className="section-subtitle">Academic Path & Primary Development Environment</p>
+          <p className="section-subtitle">Academic Path & Core Engineering Environment</p>
           <div className="w-16 h-px bg-slate-300 dark:bg-white/20" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
           {/* Education Card — emphasized */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={crawler ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.25 }}
             className="motion-reveal"
           >
@@ -84,11 +87,11 @@ export default function Trajectory() {
             </SpotlightCard>
           </motion.div>
 
-          {/* Workstation Card */}
+          {/* Core Engineering Profile Card */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={crawler ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.25, delay: 0.05 }}
             className="motion-reveal"
           >
@@ -97,16 +100,23 @@ export default function Trajectory() {
                 <div className="flex items-center gap-3 mb-5 sm:mb-6">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 pulse-dot" />
                   <h3 className="font-mono text-sm uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold">
-                    Hardware Rig Telemetry
+                    Core Engineering Profile
                   </h3>
                 </div>
 
-                {/* Terminal-style readout — stacks cleanly on narrow mobile to prevent truncation */}
+                {/* Telemetry readout — stacks cleanly on narrow mobile to prevent truncation */}
                 <div className="bg-slate-100/90 dark:bg-black/60 rounded-lg p-3 sm:p-4 font-mono text-xs space-y-2 mb-6 border border-slate-200 dark:border-white/5 shadow-inner">
-                  {workstation.map((spec) => (
-                    <div key={spec.key} className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2 py-0.5 border-b border-slate-200/80 dark:border-white/[0.03] last:border-b-0">
-                      <span className="text-indigo-700 dark:text-indigo-400/80 uppercase text-[11px] font-semibold shrink-0">{spec.key}</span>
-                      <span className="text-slate-700 dark:text-muted/90 break-words text-xs sm:text-right">{spec.value}</span>
+                  {engineeringProfile.map((entry) => (
+                    <div
+                      key={entry.key}
+                      className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-3 py-0.5 border-b border-slate-200/80 dark:border-white/[0.04] last:border-b-0"
+                    >
+                      <span className="text-indigo-700 dark:text-indigo-400/90 uppercase text-[11px] font-semibold shrink-0">
+                        {entry.key}
+                      </span>
+                      <span className="text-slate-700 dark:text-zinc-200/90 break-words text-xs sm:text-right">
+                        {entry.value}
+                      </span>
                     </div>
                   ))}
                 </div>

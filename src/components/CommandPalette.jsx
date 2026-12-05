@@ -116,7 +116,7 @@ export default function CommandPalette({
     }
   }, [isOpen]);
 
-  // Escape key
+  // Escape & arrow navigation
   useEffect(() => {
     if (!isOpen) return;
     const handleKey = (e) => {
@@ -179,87 +179,93 @@ export default function CommandPalette({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[300] bg-slate-900/40 dark:bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[300] bg-slate-900/45 dark:bg-black/70 backdrop-blur-sm"
             onClick={onClose}
             aria-hidden="true"
           />
 
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Command Palette"
-            initial={{ opacity: 0, scale: 0.95, y: -20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -20 }}
-            transition={{ type: 'spring', damping: 30, stiffness: 400 }}
-            className="fixed top-14 sm:top-24 left-1/2 -translate-x-1/2 z-[301] w-[calc(100vw-1.5rem)] max-w-xl max-h-[80dvh] flex flex-col font-mono overflow-hidden bg-white/95 dark:bg-[#050508]/97 backdrop-blur-2xl border border-slate-200 dark:border-white/12 rounded-2xl shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+          {/* Non-animated positioning shell prevents Framer Motion transform from breaking horizontal centering */}
+          <div
+            className="fixed inset-0 z-[301] flex items-start justify-center pt-[10vh] sm:pt-[12vh] px-4 pointer-events-none"
+            onClick={onClose}
           >
-            {/* Search input */}
-            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 dark:border-white/8 focus-within:border-indigo-500/70 transition-colors shrink-0">
-              <svg className="w-4 h-4 text-slate-500 dark:text-zinc-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-              <input
-                ref={inputRef}
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search commands..."
-                className="flex-grow bg-transparent outline-none focus-visible:outline-none text-sm text-slate-900 placeholder-slate-400 dark:text-white dark:placeholder-zinc-500 font-mono"
-                spellCheck={false}
-                autoComplete="off"
-              />
-              <span className="text-[10px] text-slate-500 dark:text-zinc-500 shrink-0">ESC to close</span>
-            </div>
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Command Palette"
+              initial={{ opacity: 0, scale: 0.96, y: -12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: -12 }}
+              transition={{ type: 'spring', damping: 30, stiffness: 400 }}
+              className="pointer-events-auto w-full max-w-xl max-h-[80dvh] flex flex-col font-mono overflow-hidden bg-white dark:bg-[#0B0B0F] backdrop-blur-2xl border border-[#E2E8F0] dark:border-white/10 rounded-2xl shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Search input */}
+              <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#E2E8F0] dark:border-white/10 focus-within:border-indigo-500 transition-colors shrink-0">
+                <svg className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search commands..."
+                  className="flex-grow bg-transparent outline-none focus-visible:outline-none text-sm text-[#0F172A] placeholder-[#64748B] dark:text-[#F8FAFC] dark:placeholder-[#94A3B8] font-mono"
+                  spellCheck={false}
+                  autoComplete="off"
+                />
+                <span className="text-[10px] text-[#64748B] dark:text-[#94A3B8] shrink-0">ESC to close</span>
+              </div>
 
-            {/* Results */}
-            <div ref={listRef} className="flex-1 max-h-[calc(80dvh-120px)] sm:max-h-96 overflow-y-auto py-2">
-              {Object.entries(groups).map(([group, cmds]) => (
-                <div key={group}>
-                  <div className="px-4 py-1.5 text-[10px] uppercase tracking-widest text-slate-500 dark:text-zinc-500">
-                    {group}
+              {/* Results */}
+              <div ref={listRef} className="flex-1 max-h-[calc(80dvh-120px)] sm:max-h-96 overflow-y-auto py-2">
+                {Object.entries(groups).map(([group, cmds]) => (
+                  <div key={group}>
+                    <div className="px-4 py-1.5 text-[10px] uppercase tracking-widest text-[#64748B] dark:text-[#94A3B8]">
+                      {group}
+                    </div>
+                    {cmds.map((cmd) => {
+                      const idx = flatIdx++;
+                      const isSelected = idx === selectedIdx;
+                      return (
+                        <button
+                          key={cmd.label}
+                          onClick={() => runCommand(cmd)}
+                          onMouseEnter={() => setSelectedIdx(idx)}
+                          className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left transition-colors ${
+                            isSelected
+                              ? 'bg-[#F1F5F9] text-[#0F172A] dark:bg-white/10 dark:text-[#FFFFFF]'
+                              : 'text-[#0F172A] hover:bg-[#F1F5F9] dark:text-[#E2E8F0] dark:hover:bg-white/5'
+                          }`}
+                        >
+                          <span className="text-base w-5 text-center shrink-0">{cmd.icon}</span>
+                          <span>{cmd.label}</span>
+                          {isSelected && (
+                            <span className="ml-auto text-[10px] text-[#475569] dark:text-[#CBD5E1]">↵ ENTER</span>
+                          )}
+                        </button>
+                      );
+                    })}
                   </div>
-                  {cmds.map((cmd) => {
-                    const idx = flatIdx++;
-                    const isSelected = idx === selectedIdx;
-                    return (
-                      <button
-                        key={cmd.label}
-                        onClick={() => runCommand(cmd)}
-                        onMouseEnter={() => setSelectedIdx(idx)}
-                        className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left transition-colors ${
-                          isSelected
-                            ? 'bg-slate-100 text-slate-950 dark:bg-white/8 dark:text-white'
-                            : 'text-slate-700 hover:bg-slate-50 dark:text-zinc-300 dark:hover:bg-white/5'
-                        }`}
-                      >
-                        <span className="text-base w-5 text-center shrink-0">{cmd.icon}</span>
-                        <span>{cmd.label}</span>
-                        {isSelected && (
-                          <span className="ml-auto text-[10px] text-slate-500 dark:text-zinc-500">↵ ENTER</span>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              ))}
+                ))}
 
-              {filtered.length === 0 && (
-                <div className="px-4 py-8 text-center text-sm text-slate-500 dark:text-zinc-500">
-                  No commands match "{query}"
-                </div>
-              )}
-            </div>
+                {filtered.length === 0 && (
+                  <div className="px-4 py-8 text-center text-sm text-[#64748B] dark:text-[#94A3B8]">
+                    No commands match "{query}"
+                  </div>
+                )}
+              </div>
 
-            {/* Footer */}
-            <div className="px-4 py-2.5 border-t border-slate-200 dark:border-white/5 flex items-center gap-4 text-[10px] text-slate-500 dark:text-zinc-500">
-              <span>↑↓ navigate</span>
-              <span>↵ select</span>
-              <span>ESC close</span>
-              <span className="ml-auto">{filtered.length} commands</span>
-            </div>
-          </motion.div>
+              {/* Footer */}
+              <div className="px-4 py-2.5 border-t border-[#E2E8F0] dark:border-white/10 flex items-center gap-4 text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                <span>↑↓ navigate</span>
+                <span>↵ select</span>
+                <span>ESC close</span>
+                <span className="ml-auto">{filtered.length} commands</span>
+              </div>
+            </motion.div>
+          </div>
 
           {/* Copy Toast */}
           <AnimatePresence>

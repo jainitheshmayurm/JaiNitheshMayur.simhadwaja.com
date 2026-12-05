@@ -78,7 +78,7 @@ export default function ContactDrawer({ isOpen, onClose }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[200] bg-slate-900/40 dark:bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[200] bg-slate-900/45 dark:bg-black/70 backdrop-blur-sm"
             onClick={onClose}
             aria-hidden="true"
           />
@@ -94,30 +94,30 @@ export default function ContactDrawer({ isOpen, onClose }) {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-            className="fixed top-0 right-0 bottom-0 z-[201] w-full sm:max-w-lg h-[100dvh] overflow-y-auto flex flex-col bg-white/95 dark:bg-[#050505]/97 backdrop-blur-2xl border-l border-slate-200 dark:border-white/10 shadow-[-20px_0_60px_rgba(15,23,42,0.18)] dark:shadow-[-20px_0_60px_rgba(0,0,0,0.5)]"
+            className="fixed top-0 right-0 bottom-0 z-[201] w-full sm:max-w-lg h-[100dvh] overflow-y-auto flex flex-col bg-white dark:bg-[#0A0A0E] backdrop-blur-2xl border-l border-[#E2E8F0] dark:border-white/10 shadow-[-20px_0_60px_rgba(15,23,42,0.18)] dark:shadow-[-20px_0_60px_rgba(0,0,0,0.65)]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Sticky Header with visible [×] close button */}
-            <div className="sticky top-0 z-30 backdrop-blur-2xl bg-white/95 dark:bg-obsidian/95 border-b border-slate-200 dark:border-white/10 p-5 sm:p-6 flex items-center justify-between">
-              <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Contact & Resume</h2>
+            <div className="sticky top-0 z-30 backdrop-blur-2xl bg-white/95 dark:bg-[#0A0A0E]/95 border-b border-[#E2E8F0] dark:border-white/10 p-5 sm:p-6 flex items-center justify-between">
+              <h2 className="text-lg sm:text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">Contact & Resume</h2>
               <button
                 onClick={onClose}
-                className="shrink-0 w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 dark:border-white/15 dark:text-zinc-200 dark:hover:text-white dark:hover:border-white/35 dark:hover:bg-white/10 transition-all font-mono text-lg font-bold"
+                className="shrink-0 w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg border border-[#CBD5E1] text-[#0F172A] hover:border-slate-400 hover:bg-[#F1F5F9] dark:border-white/15 dark:text-[#E2E8F0] dark:hover:text-white dark:hover:border-white/35 dark:hover:bg-white/10 transition-all font-mono text-lg font-bold"
                 aria-label="Close drawer"
               >
                 ×
               </button>
             </div>
 
-            <div className="p-5 sm:p-6 flex-1">
+            <div className="p-5 sm:p-6 flex-1 bg-white dark:bg-[#0A0A0E]">
               {/* 1-Click Copy Email */}
-              <div className="mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200 dark:bg-white/[0.04] dark:border-white/[0.09]">
-                <p className="text-xs font-mono text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-2">Email</p>
+              <div className="mb-6 p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] dark:bg-[#111116] dark:border-white/10">
+                <p className="text-xs font-mono text-[#475569] dark:text-[#94A3B8] uppercase tracking-wider mb-2">Email</p>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-sm text-slate-900 dark:text-white select-all">{personalInfo.email}</span>
+                  <span className="font-mono text-sm text-[#0F172A] dark:text-[#F8FAFC] select-all break-all">{personalInfo.email}</span>
                   <button
                     onClick={handleCopyEmail}
-                    className="shrink-0 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 dark:border-white/20 dark:text-zinc-200 dark:hover:text-white dark:hover:border-white/40 dark:hover:bg-white/8 transition-all"
+                    className="shrink-0 px-3 py-1.5 rounded-lg bg-white border border-[#CBD5E1] text-xs font-mono text-[#0F172A] hover:bg-[#F1F5F9] dark:bg-[#1E1E26] dark:border-white/15 dark:text-[#E2E8F0] dark:hover:text-white dark:hover:border-white/30 dark:hover:bg-white/10 transition-all"
                   >
                     {copyToast ? '✓ Copied' : 'Copy'}
                   </button>
@@ -125,14 +125,14 @@ export default function ContactDrawer({ isOpen, onClose }) {
               </div>
 
               {/* Resume Block */}
-              <div className="mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200 dark:bg-white/[0.04] dark:border-white/[0.09]">
-                <p className="text-xs font-mono text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-3">Resume</p>
+              <div className="mb-6 p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] dark:bg-[#111116] dark:border-white/10">
+                <p className="text-xs font-mono text-[#475569] dark:text-[#94A3B8] uppercase tracking-wider mb-3">Resume</p>
                 <div className="flex flex-col gap-2.5">
                   <a
                     href="/resume.pdf"
                     download="Jai_Nithesh_Mayur_M_Resume.pdf"
                     onClick={() => sound.playClick()}
-                    className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-black font-semibold text-sm dark:hover:bg-zinc-200 transition-all"
+                    className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-[#0F172A] text-white hover:bg-slate-800 dark:bg-white dark:text-[#09090B] font-semibold text-sm dark:hover:bg-zinc-200 transition-all"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
@@ -144,7 +144,7 @@ export default function ContactDrawer({ isOpen, onClose }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => sound.playClick()}
-                    className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border border-slate-300 text-slate-800 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 dark:border-white/20 dark:text-zinc-200 text-sm font-mono dark:hover:text-white dark:hover:border-white/40 dark:hover:bg-white/8 transition-all"
+                    className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-white border border-[#CBD5E1] text-[#0F172A] hover:bg-[#F1F5F9] dark:bg-[#14141B] dark:border-white/15 dark:text-[#E2E8F0] text-sm font-mono dark:hover:text-white dark:hover:border-white/30 dark:hover:bg-white/10 transition-all"
                   >
                     Request Latest Resume
                   </a>
@@ -152,37 +152,37 @@ export default function ContactDrawer({ isOpen, onClose }) {
               </div>
 
               {/* Quick Message Composer */}
-              <div className="mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200 dark:bg-white/[0.04] dark:border-white/[0.09]">
-                <p className="text-xs font-mono text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-3">Quick Message</p>
+              <div className="mb-6 p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] dark:bg-[#111116] dark:border-white/10">
+                <p className="text-xs font-mono text-[#475569] dark:text-[#94A3B8] uppercase tracking-wider mb-3">Quick Message</p>
                 <form onSubmit={handleSendMessage} className="space-y-3">
                   <div>
-                    <label className="text-xs font-mono text-slate-600 dark:text-zinc-500 block mb-1">Your Name</label>
+                    <label className="text-xs font-mono text-[#475569] dark:text-[#94A3B8] block mb-1">Your Name</label>
                     <input
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Alex Smith"
-                      className="w-full bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-indigo-500 dark:bg-white/[0.05] dark:border-white/10 rounded-lg px-3 py-2 text-sm dark:text-white dark:placeholder-zinc-600 outline-none dark:focus:border-indigo-500/50 dark:focus:bg-white/[0.07] transition-all font-mono"
+                      className="w-full bg-white border border-[#CBD5E1] text-[#0F172A] placeholder-[#64748B] focus:border-indigo-500 dark:bg-[#111116] dark:border-white/[0.12] rounded-lg px-3 py-2 text-sm dark:text-[#F8FAFC] dark:placeholder-[#64748B] outline-none dark:focus:border-indigo-400 transition-all font-mono"
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-mono text-slate-600 dark:text-zinc-500 block mb-1">Subject</label>
+                    <label className="text-xs font-mono text-[#475569] dark:text-[#94A3B8] block mb-1">Subject</label>
                     <input
                       type="text"
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
                       placeholder="Collaboration / Internship / Project"
-                      className="w-full bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-indigo-500 dark:bg-white/[0.05] dark:border-white/10 rounded-lg px-3 py-2 text-sm dark:text-white dark:placeholder-zinc-600 outline-none dark:focus:border-indigo-500/50 dark:focus:bg-white/[0.07] transition-all font-mono"
+                      className="w-full bg-white border border-[#CBD5E1] text-[#0F172A] placeholder-[#64748B] focus:border-indigo-500 dark:bg-[#111116] dark:border-white/[0.12] rounded-lg px-3 py-2 text-sm dark:text-[#F8FAFC] dark:placeholder-[#64748B] outline-none dark:focus:border-indigo-400 transition-all font-mono"
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-mono text-slate-600 dark:text-zinc-500 block mb-1">Message</label>
+                    <label className="text-xs font-mono text-[#475569] dark:text-[#94A3B8] block mb-1">Message</label>
                     <textarea
                       rows={4}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Hi Jai, I'd like to..."
-                      className="w-full bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-indigo-500 dark:bg-white/[0.05] dark:border-white/10 rounded-lg px-3 py-2 text-sm dark:text-white dark:placeholder-zinc-600 outline-none dark:focus:border-indigo-500/50 dark:focus:bg-white/[0.07] transition-all font-mono resize-none"
+                      className="w-full bg-white border border-[#CBD5E1] text-[#0F172A] placeholder-[#64748B] focus:border-indigo-500 dark:bg-[#111116] dark:border-white/[0.12] rounded-lg px-3 py-2 text-sm dark:text-[#F8FAFC] dark:placeholder-[#64748B] outline-none dark:focus:border-indigo-400 transition-all font-mono resize-none"
                     />
                   </div>
                   <button
@@ -191,7 +191,7 @@ export default function ContactDrawer({ isOpen, onClose }) {
                   >
                     Send via Email Client →
                   </button>
-                  <p className="text-[10px] text-slate-600 dark:text-zinc-500 text-center font-mono">
+                  <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8] text-center font-mono">
                     Opens your email client with a pre-filled message
                   </p>
                 </form>
@@ -199,7 +199,7 @@ export default function ContactDrawer({ isOpen, onClose }) {
 
               {/* Verified Profiles */}
               <div>
-                <p className="text-xs font-mono text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-3">Verified Profiles</p>
+                <p className="text-xs font-mono text-[#475569] dark:text-[#94A3B8] uppercase tracking-wider mb-3">Verified Profiles</p>
                 <div className="grid grid-cols-2 gap-2">
                   {socialLinks.map((link) => (
                     <a
@@ -208,7 +208,7 @@ export default function ContactDrawer({ isOpen, onClose }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => sound.playClick()}
-                      className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-950 hover:border-slate-300 hover:bg-slate-100 dark:border-white/15 dark:text-zinc-300 dark:hover:text-white dark:hover:border-white/30 dark:hover:bg-white/5 transition-all text-sm font-mono"
+                      className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] hover:border-[#CBD5E1] hover:bg-[#F1F5F9] dark:bg-[#111116] dark:border-white/10 dark:text-[#E2E8F0] dark:hover:text-white dark:hover:border-white/25 dark:hover:bg-white/5 transition-all text-sm font-mono"
                     >
                       <SocialIcon type={link.icon} />
                       <span>{link.name}</span>

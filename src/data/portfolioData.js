@@ -363,15 +363,15 @@ export const education = {
   preUniversity: 'Completed 2nd PUC (12th Standard) Science Coursework in Karnataka (2025)',
 };
 
-export const workstation = [
-  { key: 'WORKSTATION', value: 'Dell Precision 5540 Mobile Workstation' },
-  { key: 'PROCESSOR', value: 'Intel Core i9-9880H (8C/16T)' },
-  { key: 'MEMORY', value: '32 GB DDR4' },
-  { key: 'STORAGE', value: '512 GB NVMe SSD' },
-  { key: 'GRAPHICS', value: 'NVIDIA Quadro T2000 4GB' },
-  { key: 'DISPLAY', value: '15.6" 4K UHD Touchscreen' },
-  { key: 'OS', value: 'Windows 11 Enterprise + Kali Linux XFCE / Docker Sandboxes' },
-  { key: 'MOBILE', value: 'Motorola Moto G45 5G (Android 15) + Ambrane Stringz 38' },
+export const engineeringProfile = [
+  { key: 'PRIMARY FOCUS', value: 'Generative AI, Full-Stack & SecOps' },
+  { key: 'RUNTIME STACK', value: 'React 18 · Vite · FastAPI · Node.js · .NET' },
+  { key: 'AI / ML PIPELINES', value: 'PyTorch · OpenCV · MediaPipe · Groq · YOLO' },
+  { key: 'SECURITY OPS', value: 'Kernel-Isolated Containers · AppSec Audits' },
+  { key: 'DATA & CLOUD', value: 'PostgreSQL · PostGIS · Supabase · Cloudflare Edge' },
+  { key: 'EMBEDDED & IOT', value: 'ESP32 · Arduino · Edge Telemetry · C/C++' },
+  { key: 'CERTIFICATIONS', value: 'Infosys Springboard (AI, Java 11, VI 7.0) · Swayam DT&I' },
+  { key: 'AVAILABILITY', value: 'Open to Internships, R&D & Hackathons (Bengaluru)' },
 ];
 
 export const devTools = [
@@ -380,8 +380,12 @@ export const devTools = [
 ];
 
 export const collaborators = [
-  'Jai Nitin Mayur M', 'Ashwin Ananth', 'Prajwal P',
-  'Sijith Sabu', 'Ujwal', 'Yajnapriya', 'Hansika K L',
+  'Jai Nitin Mayur M',
+  'Ashwin Ananth',
+  'Prajwal P',
+  'Sijith Sabu',
+  'Poojitha S',
+  'Aryan',
 ];
 
 export const navLinks = [

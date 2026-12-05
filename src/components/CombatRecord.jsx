@@ -4,9 +4,11 @@ import { hackathons } from '../data/portfolioData';
 import ScrambleText from './ScrambleText';
 import SpotlightCard from './SpotlightCard';
 import { sound } from '../utils/audioSystem';
+import { isCrawler } from '../utils/isCrawler';
 
 export default function CombatRecord() {
   const containerRef = useRef(null);
+  const crawler = isCrawler();
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -25,7 +27,7 @@ export default function CombatRecord() {
     <motion.section
       id="hackathons"
       ref={containerRef}
-      initial={{ opacity: 0, y: 16 }}
+      initial={crawler ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
@@ -77,7 +79,7 @@ export default function CombatRecord() {
                 >
                   {/* Glowing Node */}
                   <motion.div
-                    initial={{ scale: 0.8, opacity: 0.4 }}
+                    initial={crawler ? false : { scale: 0.8, opacity: 0.4 }}
                     whileInView={{ scale: [0.8, 1.35, 1], opacity: 1 }}
                     viewport={{ once: true, amount: "some" }}
                     transition={{ duration: 0.3 }}
@@ -88,7 +90,7 @@ export default function CombatRecord() {
 
                   {/* Card — pl-10 on mobile so cards sit cleanly to the right of the left-4 spine */}
                   <motion.div
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={crawler ? false : { opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: "some" }}
                     transition={{ duration: 0.25, delay: 0.05 }}

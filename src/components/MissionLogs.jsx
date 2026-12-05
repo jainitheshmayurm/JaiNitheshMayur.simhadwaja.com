@@ -4,6 +4,7 @@ import { projects } from '../data/portfolioData';
 import ScrambleText from './ScrambleText';
 import SpotlightCard from './SpotlightCard';
 import { sound } from '../utils/audioSystem';
+import { isCrawler } from '../utils/isCrawler';
 
 const FILTER_TABS = [
   { label: 'ALL', value: 'ALL' },
@@ -31,6 +32,7 @@ function getGridClass(index, filtered) {
 
 export default function MissionLogs({ onOpenDrawer }) {
   const [activeFilter, setActiveFilter] = useState('ALL');
+  const crawler = isCrawler();
 
   const filtered = activeFilter === 'ALL'
     ? projects
@@ -39,7 +41,7 @@ export default function MissionLogs({ onOpenDrawer }) {
   return (
     <motion.section
       id="missions"
-      initial={{ opacity: 0, y: 16 }}
+      initial={crawler ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
@@ -91,7 +93,7 @@ export default function MissionLogs({ onOpenDrawer }) {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeFilter}
-            initial={{ opacity: 0, y: 12 }}
+            initial={crawler ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
@@ -102,7 +104,7 @@ export default function MissionLogs({ onOpenDrawer }) {
               <motion.div
                 key={project.codename}
                 layout
-                initial={{ opacity: 0, y: 12 }}
+                initial={crawler ? false : { opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
                 exit={{ opacity: 0, scale: 0.95 }}

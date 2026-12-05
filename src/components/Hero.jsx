@@ -4,6 +4,7 @@ import { personalInfo, proofMetrics, socialLinks } from '../data/portfolioData';
 import SpotlightCard from './SpotlightCard';
 import TiltContainer from './TiltContainer';
 import { sound } from '../utils/audioSystem';
+import { isCrawler } from '../utils/isCrawler';
 
 /* Inline Social Icons */
 const SocialIcon = ({ type }) => {
@@ -42,6 +43,7 @@ const FallbackSilhouette = () => (
 
 export default function Hero({ onOpenContact }) {
   const [imgError, setImgError] = useState(false);
+  const crawler = isCrawler();
 
   const scrollToMissions = (e) => {
     e.preventDefault();
@@ -54,38 +56,31 @@ export default function Hero({ onOpenContact }) {
     <section id="hero" className="relative min-h-[calc(100vh-4rem)] pt-20 pb-8 lg:pt-24 lg:pb-10 flex items-center overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="flex flex-col lg:grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-          {/* Portrait Column — rendered first on mobile (<1024px) above text card */}
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="motion-reveal order-1 lg:order-2 lg:col-span-5 w-full flex justify-center items-center"
-          >
-            <TiltContainer maxTilt={5} perspective={1000} className="relative w-full flex justify-center">
-              <div className="relative w-44 sm:w-56 lg:w-auto mx-auto flex justify-center">
-                {!imgError ? (
-                  <img
-                    src="/TRNSBGME.png"
-                    alt="Jai Nithesh Mayur M — AI/ML Engineer, Full-Stack Developer & Cybersecurity Researcher, Bengaluru"
-                    loading="eager"
-                    fetchpriority="high"
-                    className="animate-float rounded-2xl object-contain max-h-[240px] sm:max-h-[300px] lg:max-h-[68vh] w-auto transition-transform duration-700 hover:scale-[1.02] mx-auto select-none pointer-events-auto"
-                    style={{
-                      maskImage: 'linear-gradient(to bottom, black 72%, transparent 100%)',
-                      WebkitMaskImage: 'linear-gradient(to bottom, black 72%, transparent 100%)',
-                    }}
-                    onError={() => setImgError(true)}
-                  />
-                ) : (
-                  <FallbackSilhouette />
-                )}
-              </div>
-            </TiltContainer>
-          </motion.div>
+          {/* Portrait Column — 100% stationary, rendered first on mobile (<1024px) above text card */}
+          <div className="order-1 lg:order-2 lg:col-span-5 w-full flex justify-center items-center">
+            <div className="relative w-44 sm:w-56 lg:w-auto mx-auto flex justify-center">
+              {!imgError ? (
+                <img
+                  src="/TRNSBGME.png"
+                  alt="Jai Nithesh Mayur M — AI/ML Engineer, Full-Stack Developer & Cybersecurity Researcher, Bengaluru"
+                  loading="eager"
+                  fetchpriority="high"
+                  className="rounded-2xl object-contain max-h-[240px] sm:max-h-[300px] lg:max-h-[68vh] w-auto mx-auto select-none pointer-events-auto"
+                  style={{
+                    maskImage: 'linear-gradient(to bottom, black 72%, transparent 100%)',
+                    WebkitMaskImage: 'linear-gradient(to bottom, black 72%, transparent 100%)',
+                  }}
+                  onError={() => setImgError(true)}
+                />
+              ) : (
+                <FallbackSilhouette />
+              )}
+            </div>
+          </div>
 
           {/* Left Column — Bio Card & Social Links */}
           <motion.div
-            initial={{ opacity: 0, x: -25 }}
+            initial={crawler ? false : { opacity: 0, x: -25 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="motion-reveal order-2 lg:order-1 lg:col-span-7 w-full space-y-3 lg:space-y-3.5"

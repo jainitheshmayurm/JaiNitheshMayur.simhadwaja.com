@@ -5,6 +5,7 @@ import ScrambleText from './ScrambleText';
 import SpotlightCard from './SpotlightCard';
 import { useTypingEffect } from '../hooks/useTypingEffect';
 import { sound } from '../utils/audioSystem';
+import { isCrawler } from '../utils/isCrawler';
 
 function TerminalShell({ category, onClose }) {
   const { text: typedLine } = useTypingEffect(category.commands || [], {
@@ -52,6 +53,7 @@ function TerminalShell({ category, onClose }) {
 
 export default function Arsenal() {
   const [activeShell, setActiveShell] = useState(null);
+  const crawler = isCrawler();
 
   // Escape key closes active shell
   useEffect(() => {
@@ -63,7 +65,7 @@ export default function Arsenal() {
   return (
     <motion.section
       id="arsenal"
-      initial={{ opacity: 0, y: 16 }}
+      initial={crawler ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
@@ -90,7 +92,7 @@ export default function Arsenal() {
             return (
               <motion.div
                 key={category.id}
-                initial={{ opacity: 0, y: 12 }}
+                initial={crawler ? false : { opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.25, delay: idx * 0.04 }}

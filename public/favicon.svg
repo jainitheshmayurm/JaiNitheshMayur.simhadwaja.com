@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="10" y="10" width="492" height="492" rx="112" fill="#050505" stroke="#27272a" stroke-width="16" />
+  <rect x="26" y="26" width="460" height="460" rx="96" fill="none" stroke="rgba(99,102,241,0.38)" stroke-width="5" />
+  <text x="230" y="302" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="800" font-size="160" letter-spacing="-4" fill="#ffffff">JNM</text>
+  <circle cx="422" cy="292" r="23" fill="#6366f1" />
+</svg>

@@ -250,11 +250,6 @@
   }
 }
 
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
-}
-
 @keyframes pulse-glow {
   0%, 100% { box-shadow: 0 0 4px #22c55e; }
   50% { box-shadow: 0 0 12px #22c55e; }
@@ -263,10 +258,6 @@
 @keyframes cursor-blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
-}
-
-.animate-float {
-  animation: floatSlow 6s ease-in-out infinite;
 }
 
 .pulse-dot {
@@ -363,23 +354,29 @@ body.override-active .leading-relaxed {
 /* ============================================================
    Crawler & Reduced-Motion DOM Visibility Safeguard
    Ensures whileInView & animated containers render immediately
-   at opacity: 1 for Googlebot / AI crawlers & reduced motion.
+   at opacity: 1 for Googlebot, Google-InspectionTool, AI crawlers
+   and reduced motion.
    ============================================================ */
-html.is-crawler section,
+html.is-crawler main section,
+html.is-crawler main section .motion-reveal,
+html.is-crawler main section [style*="opacity"]:not(.pointer-events-none),
 html.is-crawler footer,
+html.is-crawler footer .motion-reveal,
+html.is-crawler footer [style*="opacity"]:not(.pointer-events-none),
 html.is-crawler .motion-reveal {
   opacity: 1 !important;
   transform: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  section,
+  main section,
+  main section .motion-reveal,
   footer,
+  footer .motion-reveal,
   .motion-reveal {
     opacity: 1 !important;
     transform: none !important;
   }
-  .animate-float,
   .cursor-blink {
     animation: none !important;
   }

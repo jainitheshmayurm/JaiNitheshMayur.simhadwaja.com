@@ -98,7 +98,7 @@ export default function Navbar({
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-pill"
-                      className="absolute inset-0 bg-slate-900/8 dark:bg-white/8 rounded-lg"
+                      className="absolute inset-0 bg-slate-900/[0.08] dark:bg-white/[0.08] rounded-lg"
                       style={{ zIndex: -1 }}
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
@@ -162,7 +162,7 @@ export default function Navbar({
                   <Sun className="w-4 h-4" aria-hidden="true" />
                 )}
               </button>
-              <span className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-mono bg-slate-900 text-white dark:bg-black/90 dark:text-zinc-200 px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50">
+              <span className="absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-mono bg-slate-900 text-white dark:bg-black/95 dark:text-zinc-200 border border-slate-700 dark:border-white/10 px-2 py-1 rounded shadow-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50">
                 {isLight ? 'Theme: Light' : 'Theme: Dark'}
               </span>
             </div>
@@ -170,27 +170,30 @@ export default function Navbar({
             {/* Sound Toggle */}
             <div className="relative group">
               <button
+                type="button"
                 onClick={() => { if (onToggleSound) onToggleSound(); }}
                 onMouseEnter={() => sound.playHover()}
                 className={`p-2 rounded-lg border transition-all ${
                   !soundMuted
-                    ? 'border-indigo-500/40 bg-indigo-500/10 text-indigo-700 dark:border-indigo-400/50 dark:text-indigo-400'
-                    : 'border-slate-200 bg-slate-100/80 text-slate-600 hover:text-slate-950 hover:border-slate-300 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400 dark:hover:text-white dark:hover:border-white/20'
+                    ? 'border-indigo-500/40 bg-indigo-500/10 text-indigo-700 dark:border-indigo-400/50 dark:bg-indigo-500/15 dark:text-indigo-300'
+                    : 'border-slate-200 bg-slate-100/80 text-slate-500 hover:text-slate-950 hover:border-slate-300 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400 dark:hover:text-white dark:hover:border-white/20'
                 }`}
                 aria-label="Toggle UI Sound"
+                aria-pressed={!soundMuted}
+                title={soundMuted ? 'Sound: Muted' : 'Sound: Active'}
               >
                 {!soundMuted ? (
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z" />
                   </svg>
                 ) : (
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
                   </svg>
                 )}
               </button>
-              <span className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-mono bg-slate-900 text-white dark:bg-black/90 dark:text-zinc-200 px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50">
+              <span className="absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-mono bg-slate-900 text-white dark:bg-black/95 dark:text-zinc-200 border border-slate-700 dark:border-white/10 px-2 py-1 rounded shadow-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50">
                 {soundMuted ? 'Sound: Muted' : 'Sound: Active'}
               </span>
             </div>
@@ -198,20 +201,23 @@ export default function Navbar({
             {/* Motion Toggle */}
             <div className="relative group">
               <button
+                type="button"
                 onClick={() => { if (onToggleMotion) onToggleMotion(); }}
                 onMouseEnter={() => sound.playHover()}
                 className={`p-2 rounded-lg border transition-all ${
                   motionEnabled
-                    ? 'border-cyan-600/40 bg-cyan-500/10 text-cyan-700 dark:border-cyan-400/40 dark:text-cyan-400'
-                    : 'border-slate-200 bg-slate-100/80 text-slate-600 hover:text-slate-950 hover:border-slate-300 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400 dark:hover:text-white dark:hover:border-white/20'
+                    ? 'border-cyan-600/40 bg-cyan-500/10 text-cyan-700 dark:border-cyan-400/40 dark:bg-cyan-500/10 dark:text-cyan-400'
+                    : 'border-slate-200 bg-slate-100/80 text-slate-500 hover:text-slate-950 hover:border-slate-300 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400 dark:hover:text-white dark:hover:border-white/20'
                 }`}
                 aria-label="Toggle Background Motion"
+                aria-pressed={motionEnabled}
+                title={motionEnabled ? 'Motion: On' : 'Motion: Off'}
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </button>
-              <span className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-mono bg-slate-900 text-white dark:bg-black/90 dark:text-zinc-200 px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50">
+              <span className="absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-mono bg-slate-900 text-white dark:bg-black/95 dark:text-zinc-200 border border-slate-700 dark:border-white/10 px-2 py-1 rounded shadow-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50">
                 {motionEnabled ? 'Motion: On' : 'Motion: Off'}
               </span>
             </div>
@@ -291,7 +297,7 @@ export default function Navbar({
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={`flex items-center w-full min-h-[44px] px-3 font-mono text-xs tracking-widest rounded-lg border-b border-slate-100 dark:border-white/5 last:border-b-0 transition-colors ${
                     activeSection === link.href
-                      ? 'text-slate-950 bg-slate-100 dark:text-white dark:bg-white/8 font-bold'
+                      ? 'text-slate-950 bg-slate-100 dark:text-white dark:bg-white/[0.08] font-bold'
                       : 'text-slate-600 hover:text-slate-950 dark:text-zinc-400 dark:hover:text-white'
                   }`}
                 >
@@ -341,24 +347,26 @@ export default function Navbar({
 
                   {/* Sound Toggle */}
                   <button
+                    type="button"
                     onClick={() => { if (onToggleSound) onToggleSound(); }}
                     className={`flex items-center gap-1.5 px-2.5 py-1.5 min-h-[40px] rounded-lg border text-xs font-mono transition-all ${
                       !soundMuted
-                        ? 'border-indigo-500/40 bg-indigo-500/10 text-indigo-700 dark:border-indigo-400/50 dark:text-indigo-400'
-                        : 'border-slate-200 bg-slate-100 text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400'
+                        ? 'border-indigo-500/40 bg-indigo-500/10 text-indigo-700 dark:border-indigo-400/50 dark:bg-indigo-500/15 dark:text-indigo-300'
+                        : 'border-slate-200 bg-slate-100 text-slate-500 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400'
                     }`}
                     aria-label="Toggle sound"
+                    aria-pressed={!soundMuted}
                   >
                     {!soundMuted ? (
                       <>
-                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z" />
                         </svg>
                         <span>SFX: ON</span>
                       </>
                     ) : (
                       <>
-                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
                         </svg>
@@ -369,15 +377,17 @@ export default function Navbar({
 
                   {/* Motion Toggle */}
                   <button
+                    type="button"
                     onClick={() => { if (onToggleMotion) onToggleMotion(); }}
                     className={`flex items-center gap-1.5 px-2.5 py-1.5 min-h-[40px] rounded-lg border text-xs font-mono transition-all ${
                       motionEnabled
-                        ? 'border-cyan-600/40 bg-cyan-500/10 text-cyan-700 dark:border-cyan-400/40 dark:text-cyan-400'
-                        : 'border-slate-200 bg-slate-100 text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400'
+                        ? 'border-cyan-600/40 bg-cyan-500/10 text-cyan-700 dark:border-cyan-400/40 dark:bg-cyan-500/10 dark:text-cyan-400'
+                        : 'border-slate-200 bg-slate-100 text-slate-500 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400'
                     }`}
                     aria-label="Toggle motion"
+                    aria-pressed={motionEnabled}
                   >
-                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
                     <span>{motionEnabled ? 'MOTION: ON' : 'MOTION: OFF'}</span>

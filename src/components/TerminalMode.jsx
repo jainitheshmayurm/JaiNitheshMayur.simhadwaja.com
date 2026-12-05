@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { Terminal, Shield, X } from 'lucide-react';
-import { personalInfo, projects, skillCategories, workstation, education } from '../data/portfolioData';
+import { personalInfo, projects, skillCategories, engineeringProfile, devTools, education } from '../data/portfolioData';
 import { sound } from '../utils/audioSystem';
 
 const BOOT_SEQUENCE = [
@@ -60,8 +60,8 @@ function buildProjectTable() {
 
 // Tab autocomplete candidates
 const ALL_COMPLETIONS = [
-  'help', 'ls', 'ls projects', 'ls projects/', 'cat bio.txt', 'cat rig.txt',
-  'cat education.txt', 'whoami', 'sudo', 'skills', 'clear', 'exit', 'contact', 'resume',
+  'help', 'ls', 'ls projects', 'ls projects/', 'cat bio.txt', 'cat profile.txt',
+  'cat education.txt', 'profile', 'specs', 'neofetch', 'whoami', 'sudo', 'skills', 'clear', 'exit', 'contact', 'resume',
   ...projects.map((p) => `cat projects/${p.slug}`),
   ...projects.map((p) => `open ${p.slug}`),
 ];
@@ -138,7 +138,8 @@ export default function TerminalMode({ onExit, isOverrideActive, themeMode = 'da
           text: `AVAILABLE COMMANDS:
   help           Display this command reference
   ls [target]    List directory contents ('ls' or 'ls projects')
-  cat <file>     Display file contents ('cat bio.txt', 'cat projects/<slug>')
+  cat <file>     Display file contents ('cat bio.txt', 'cat profile.txt', 'cat projects/<slug>')
+  profile        Display Core Engineering Profile & Dev Toolchain
   whoami         Display visitor session details
   sudo [cmd]     Attempt elevated privileges (kernel sandboxed — nice try)
   skills         Dump weaponized engineering stack
@@ -184,7 +185,7 @@ drwxr-xr-x  projects/
 drwxr-xr-x  skills/
 -rw-r--r--  bio.txt
 -rw-r--r--  education.txt
--rw-r--r--  rig.txt
+-rw-r--r--  profile.txt
 -r--r--r--  security_protocol.md`,
           });
         } else if (target === 'projects' || target === 'projects/') {
@@ -210,12 +211,13 @@ EMAIL:      ${personalInfo.email}
 
 ${personalInfo.bio}`,
           });
-        } else if (target === 'rig.txt') {
-          let rigText = 'HARDWARE SPECIFICATIONS:\n';
-          workstation.forEach((w) => {
-            rigText += `  ${w.key.padEnd(14, ' ')} : ${w.value}\n`;
+        } else if (target === 'profile.txt') {
+          let profileText = 'CORE ENGINEERING PROFILE:\n';
+          engineeringProfile.forEach((w) => {
+            profileText += `  ${w.key.padEnd(18, ' ')} : ${w.value}\n`;
           });
-          newEntries.push({ type: 'output', text: rigText });
+          profileText += `\nDEV TOOLCHAIN:\n  ${devTools.join(' · ')}`;
+          newEntries.push({ type: 'output', text: profileText });
         } else if (target === 'education.txt') {
           newEntries.push({
             type: 'output',
@@ -250,6 +252,18 @@ Use 'open ${found.slug}' to open the Architecture Drawer.`,
           newEntries.push({ type: 'error', text: `cat: ${target}: No such file or directory` });
         }
         break;
+
+      case 'profile':
+      case 'specs':
+      case 'neofetch': {
+        let profileText = `JAI NITHESH MAYUR M // CORE ENGINEERING PROFILE:\n`;
+        engineeringProfile.forEach((w) => {
+          profileText += `  ${w.key.padEnd(18, ' ')} : ${w.value}\n`;
+        });
+        profileText += `\nDEV TOOLCHAIN:\n  ${devTools.join(' · ')}`;
+        newEntries.push({ type: 'output', text: profileText });
+        break;
+      }
 
       case 'skills': {
         let skillsOut = 'CORE ARSENAL & TOOLCHAINS:\n';

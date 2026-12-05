@@ -2,14 +2,17 @@ import { motion } from 'framer-motion';
 import { personalInfo, collaborators } from '../data/portfolioData';
 import SpotlightCard from './SpotlightCard';
 import { sound } from '../utils/audioSystem';
+import { isCrawler } from '../utils/isCrawler';
 
 const RESUME_MAILTO = `mailto:${personalInfo.email}?subject=Resume%20Request%20-%20Jai%20Nithesh%20Mayur%20M&body=Hi%20Jai%2C%0A%0AI%20visited%20your%20portfolio%20and%20would%20like%20to%20request%20your%20latest%20resume.`;
 
 export default function IdentityFooter({ onOpenContact }) {
+  const crawler = isCrawler();
+
   return (
     <motion.footer
       id="identity"
-      initial={{ opacity: 0, y: 16 }}
+      initial={crawler ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
