@@ -4,7 +4,7 @@
 
 ### **AI & ML Engineer | Full-Stack .NET Developer | Unity Game Developer**
 
-[![Portfolio Website](https://img.shields.io/badge/🌐_Portfolio-JaiNitheshMayur.simhadwaja.com-0A66C2?style=for-the-badge)](http://jainitheshmayur.simhadwaja.com)
+[![Portfolio Website](https://img.shields.io/badge/🌐_Portfolio-JaiNitheshMayur.me-0A66C2?style=for-the-badge)](https://jainitheshmayurm.me/)
 [![GitHub](https://img.shields.io/badge/GitHub-@jai--nithesh-181717?style=for-the-badge&logo=github)](https://github.com/jai-nithesh)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Jai_Nithesh_Mayur-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/jainitheshmayurm/)
 [![Email](https://img.shields.io/badge/Email-Contact_Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:m.jainitheshmayur@gmail.com)
@@ -13,7 +13,7 @@
 
 *Building intelligent systems, scalable web applications, and mathematically driven interactive experiences.*
 
-[🌐 **Visit My Live Website**](http://jainitheshmayur.simhadwaja.com) • [💼 **Connect on LinkedIn**](https://www.linkedin.com/in/jainitheshmayurm/) • [📂 **Explore My Repositories**](https://github.com/jai-nithesh?tab=repositories)
+[🌐 **Visit My Live Website**](https://jainitheshmayurm.me/) • [💼 **Connect on LinkedIn**](https://www.linkedin.com/in/jainitheshmayurm/) • [📂 **Explore My Repositories**](https://github.com/jai-nithesh?tab=repositories)
 
 </div>
 
@@ -27,7 +27,7 @@ My passion lies at the intersection of **intelligent algorithms, full-stack soft
 
 * 🎓 **Education:** Bachelor of Engineering (B.E.) in Computer Science & Engineering (AI & ML)
 * 💡 **Core Focus:** Artificial Intelligence & Machine Learning, Full-Stack Web Development (.NET), and Game Physics/Systems Engineering
-* 🌐 **Personal Hub:** [JaiNitheshMayur.simhadwaja.com](http://jainitheshmayur.simhadwaja.com)
+* 🌐 **Personal Hub:** [JaiNitheshMayur.me](https://jainitheshmayurm.me/)
 * 📍 **Location:** Bengaluru, Karnataka, India
 
 ---
@@ -64,7 +64,7 @@ My passion lies at the intersection of **intelligent algorithms, full-stack soft
 
 | Project | Domain | Highlights | Link |
 | :--- | :--- | :--- | :--- |
-| **🌐 JaiNitheshMayur.simhadwaja.com** | Full-Stack Web / Portfolio | My official personal website and digital portfolio built on **ASP.NET MVC (C#)**, **Bootstrap 5**, interactive **Particles.js** visuals, and dynamic **Chart.js** data storytelling. | [Live Site](https://jainitheshmayur.simhadwaja.com) |
+| **🌐 JaiNitheshMayur.me** | Full-Stack Web / Portfolio | My official personal website and digital portfolio built on **ASP.NET MVC (C#)**, **Bootstrap 5**, interactive **Particles.js** visuals, and dynamic **Chart.js** data storytelling. | [Live Site](https://jainitheshmayurm.me/) |
 | **🌌 OOYL: Respawn Sci-Fi** | Game Dev / Physics Simulation | A 2D top-down tactical sci-fi shooter built in **Unity (URP 2D)** featuring mathematical ricochet ballistics ($\vec{R} = \vec{I} - 2(\vec{I} \cdot \vec{n})\vec{n}$), real-time raycast trajectory telemetry, time dilation, and custom Unity Editor automation builders. | [GitHub Repo](https://github.com/jai-nithesh/ooyl-respawn-scifi) |
 
 ---
@@ -83,23 +83,23 @@ I am always open to collaborating on innovative **AI/ML research, full-stack sof
 
 | Platform | Handle / Link | Purpose |
 | :--- | :--- | :--- |
-| 🌍 **Official Website** | [jainitheshmayur.simhadwaja.com](http://jainitheshmayur.simhadwaja.com) | Portfolio, Bio, Interactive Resume & Updates |
+| 🌍 **Official Website** | [jainitheshmayur.me](https://jainitheshmayurm.me/) | Portfolio, Bio, Interactive Resume & Updates |
 | 💻 **GitHub** | [@jai-nithesh](https://github.com/jai-nithesh) | Open-Source Code, Game Dev & Software Projects |
 | 💼 **LinkedIn** | [Jai Nithesh Mayur](https://www.linkedin.com/in/jainitheshmayurm/) | Professional Network & Career Updates |
 | 🏢 **Simha Dwaja** | [simhadwaja.com](http://www.simhadwaja.com) | Software Innovation & Web Solutions |
-| 📧 **Email** | [jainitheshmayur@simhadwaja.com](mailto:m.jainitheshmayur@gmail.com) | Direct Inquiries & Collaborations |
+| 📧 **Email** | [m.jainitheshmayur@gmail.com](mailto:m.jainitheshmayur@gmail.com) | Direct Inquiries & Collaborations |
 
 ---
 
 ## 📌 About This Repository
 
-This repository houses the source code and assets for my personal website (**[JaiNitheshMayur.simhadwaja.com](http://jainitheshmayur.simhadwaja.com)**), built with **ASP.NET MVC (.NET)**, **C#**, **Bootstrap 5**, and custom interactive JavaScript modules.
+This repository houses the source code and assets for my personal website (**[JaiNitheshMayur.me](https://jainitheshmayurm.me/)**), built with **ASP.NET MVC (.NET)**, **C#**, **Bootstrap 5**, and custom interactive JavaScript modules.
 
 <div align="center">
 
 ---
 
-**⚡ Designed & Engineered by [Jai Nithesh Mayur](http://jainitheshmayur.simhadwaja.com)**  
+**⚡ Designed & Engineered by [Jai Nithesh Mayur](https://jainitheshmayurm.me/)**  
 *© Jai Nithesh Mayur. All Rights Reserved.*
 
 </div>
