@@ -1,0 +1,8 @@
+{
+  "name": "jainitheshmayur-simhadwaja-com",
+  "compatibility_date": "2026-12-05",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
